@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Tea</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Tea</h1>
+				<p class="section-subtitle"></p>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Tea</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+	</body>
+	<script>
+		const teaMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Tea/Apple Butterfly Tea.png.png",
+				alt: "Apple Butterfly Tea",
+				label: "Apple Butterfly Tea",
+				price: "₱165.00",
+				description:
+					"A refreshing blend of apple and butterfly pea flower, creating a soothing, floral tea with a subtle, fruity flavor. This drink offers a calming experience, perfect for tea lovers seeking a light, aromatic beverage.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Apple Peach Tea.png.png",
+				alt: "Apple Peach Tea",
+				label: "Apple Peach Tea",
+				price: "₱120.00",
+				description:
+					"A fruity combination of apple and peach flavors, offering a sweet and tangy tea experience. The refreshing taste is perfect for a cool, revitalizing beverage on a warm day.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Cucumber Green Tea.png.png",
+				alt: "Cucumber Green Tea",
+				label: "Cucumber Green Tea",
+				price: "₱110.00",
+				description:
+					"A refreshing green tea infused with the coolness of cucumber, offering a clean, crisp flavor. This light beverage is ideal for those seeking a hydrating, healthy option.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Hibiscus Passion Fruit Tea.png.png",
+				alt: "Hibiscus Passion Fruit Tea",
+				label: "Hibiscus Passion Fruit Tea",
+				price: "₱110.00",
+				description:
+					"A vibrant combination of hibiscus flowers and passion fruit, offering a tangy, floral taste with a slightly tart finish. This energizing tea is perfect for those who enjoy bold, fruity flavors.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Mango Passion Fruit Tea.png.png",
+				alt: "Mango Passion Fruit Tea",
+				label: "Mango Passion Fruit Tea",
+				price: "₱105.00",
+				description:
+					"A tropical infusion of mango and passion fruit, this tea delivers a sweet, juicy taste with a refreshing twist. It's the perfect beverage for those who love fruity, exotic flavors.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Passion Fruit Tea .png.png",
+				alt: "Passion Fruit Tea",
+				label: "Passion Fruit Tea",
+				price: "₱130.00",
+				description:
+					"A sweet and tangy passion fruit tea that’s full of tropical flavors. This vibrant, aromatic drink is perfect for anyone looking for a refreshing, fruity beverage.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Peach Cream Oolong Tea.png.png",
+				alt: "Peach Cream Oolong Tea",
+				label: "Peach Cream Oolong Tea",
+				price: "₱120.00",
+				description:
+					"A creamy blend of oolong tea and fresh peach, offering a smooth, fruity flavor with a hint of creaminess. This beverage is perfect for those who want a soft, balanced tea experience.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Tea/Tropical Mango Tea.png.png",
+				alt: "Tropical Mango Tea",
+				label: "Tropical Mango Tea",
+				price: "₱130.00",
+				description:
+					"A tropical infusion of mango and other exotic fruits, delivering a sweet, juicy flavor that's both refreshing and satisfying. Ideal for those who enjoy vibrant, fruity teas.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		teaMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+		      <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${
+				item.label
+			}')">
+                <div class="menu-card">
+                    <img src="${item.src}" alt="${item.alt}" />
+                    <div class="overlay">
+                    <p>${item.label}</p>
+                    <p>${item.price}</p>
+					<div class="rating">
+							${"★".repeat(Math.floor(item.rating))}
+							${item.rating % 1 !== 0 ? "☆" : ""}
+						</div>
+                    </div>
+                </div>
+                </a>
+            </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = teaMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

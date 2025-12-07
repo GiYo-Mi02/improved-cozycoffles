@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Appetizers</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Appetizers</h1>
+				<p class="section-subtitle"></p>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Appetizers</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+	</body>
+	<script>
+		const appetizerMenuItems = [
+			{
+				src: "../assets/Food/Food/Appetizers/Chicken Fingers 2.png",
+				alt: "Chicken Fingers",
+				label: "Chicken Fingers",
+				price: "₱145.00",
+				description:
+					"Golden-brown, crispy chicken fingers that provide a satisfying crunch with each bite. The tender chicken inside is perfectly cooked, while the side of dipping sauce offers a creamy, tangy contrast, elevating this classic comfort food to a whole new level. Ideal for those looking for a nostalgic, yet flavorful treat.",
+				link: "../main-prices.html", // Destination link
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Appetizers/Mozzarella Sticks 2.png",
+				alt: "Mozzarella Sticks",
+				label: "Mozzarella Sticks",
+				price: "₱100.00",
+				description:
+					"An indulgent, melt-in-your-mouth experience, these mozzarella sticks are fried to golden perfection, offering a delightful crisp on the outside while the cheese inside oozes with each pull. The accompanying marinara sauce adds a tangy, herb-infused kick that balances the rich, creamy cheese. Perfect for those craving a cheesy, savory bite.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Appetizers/Salted Egg French Fries_.png",
+				alt: "Salted Egg French Fries",
+				label: "Salted Egg French Fries",
+				price: "₱99.00",
+				description:
+					"A daring twist on the traditional French fry, these crispy, golden fries are enveloped in a rich, salted egg yolk sauce that adds a burst of savory umami flavor. The texture is crisp and satisfying, and the saltiness of the egg complements the natural sweetness of the fries, creating a balanced and irresistible snack. A must-try for adventurous foodies looking for something unique and exciting.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		// Dynamically add the breakfast menu items
+		appetizerMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+        <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+        <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}" />
+            <div class="overlay">
+            <p>${item.label}</p>
+            <p>${item.price}</p>
+									<div class="rating">
+							${"★".repeat(Math.floor(item.rating))}
+							${item.rating % 1 !== 0 ? "☆" : ""}
+						</div>
+            </div>
+        </div>
+        </a>
+    </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = appetizerMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

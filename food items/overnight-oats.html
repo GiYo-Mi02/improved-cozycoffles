@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Overnight Oats</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Overnight Oats</h1>
+				<p class="section-subtitle"></p>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Overnight Oats</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+	</body>
+	<script>
+		const overNightOatsMenuItems = [
+			{
+				src: "../assets/Food/Food/Overnight Oats/Banana Overnight Oats 2.png",
+				alt: "Banana Overnight Oats",
+				label: "Banana Overnight Oats",
+				price: "₱195.00",
+				description:
+					"A wholesome and filling breakfast option, these banana overnight oats are soaked in a creamy blend of milk and yogurt. Topped with fresh banana slices and a sprinkle of cinnamon, this dish offers a sweet and satisfying start to your day, packed with fiber and nutrients.",
+				link: "../main-prices.html", // Destination link
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Overnight Oats/Blueberry Overnight Oats 2.png",
+				alt: "Blueberry Overnight Oats",
+				label: "Blueberry Overnight Oats",
+				price: "₱175.00",
+				description:
+					"A refreshing and nutritious breakfast made with rolled oats soaked in almond milk and topped with fresh blueberries. This dish offers a balance of creamy texture and natural sweetness, while the antioxidants from the blueberries make it both a delicious and healthy choice.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Overnight Oats/Strawberry Overnight Oats 2.png",
+				alt: "Strawberry Overnight Oats",
+				label: "Strawberry Overnight Oats",
+				price: "₱180.00",
+				description:
+					"These strawberry overnight oats are soaked to perfection with a blend of coconut milk and sweetened with honey, offering a refreshing combination of flavors. Topped with fresh strawberries and a dash of chia seeds, this dish is both indulgent and packed with nutrients for a balanced breakfast.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		// Dynamically add the breakfast menu items
+		overNightOatsMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+        <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+        <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}" />
+            <div class="overlay">
+            <p>${item.label}</p>
+            <p>${item.price}</p>
+			<div class="rating">
+				${"★".repeat(Math.floor(item.rating))}
+				${item.rating % 1 !== 0 ? "☆" : ""}
+			</div>
+            </div>
+        </div>
+        </a>
+    </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = overNightOatsMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

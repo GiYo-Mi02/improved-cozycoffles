@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Matcha</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Matcha</h1>
+				<p class="section-subtitle"></p>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Matcha</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+		<a href="../assets/Drinks/Drinks/Matcha/Strawberry Matcha Latte.png.png"></a>
+	</body>
+	<script>
+		const matchaMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Matcha/Dirty Matcha.png.png",
+				alt: "Dirty Matcha",
+				label: "Dirty Matcha",
+				price: "₱165.00",
+				description:
+					"A bold fusion of earthy matcha and robust espresso, topped with creamy milk for a smooth yet energizing drink. Perfect for coffee and matcha enthusiasts looking for a strong, flavorful pick-me-up.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Matcha/Matcha Affogato  (1).png.png",
+				alt: "Matcha Affogato",
+				label: "Matcha Affogato",
+				price: "₱120.00",
+				description:
+					"A decadent dessert drink featuring premium matcha poured over a scoop of velvety vanilla ice cream. This creamy, bittersweet treat is a matcha lover's dream.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Matcha/Matcha Latte.png.png",
+				alt: "Matcha Latte",
+				label: "Matcha Latte",
+				price: "₱110.00",
+				description:
+					"A classic matcha latte crafted with finely ground matcha powder and steamed milk, creating a creamy, soothing beverage with the perfect balance of earthy and sweet flavors.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Matcha/Strawberry Matcha Latte.png.png",
+				alt: "Strawberry Matcha Latte",
+				label: "Strawberry Matcha Latte",
+				price: "₱110.00",
+				description:
+					"A delightful blend of rich matcha and sweet strawberry puree, layered to create a vibrant, creamy drink that’s both refreshing and indulgent. Ideal for matcha fans with a fruity twist.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		matchaMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+		      <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${
+				item.label
+			}')">
+                <div class="menu-card">
+                    <img src="${item.src}" alt="${item.alt}" />
+                    <div class="overlay">
+                    <p>${item.label}</p>
+                    <p>${item.price}</p>
+					<div class="rating">
+							${"★".repeat(Math.floor(item.rating))}
+							${item.rating % 1 !== 0 ? "☆" : ""}
+						</div>
+                    </div>
+                </div>
+                </a>
+            </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = matchaMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

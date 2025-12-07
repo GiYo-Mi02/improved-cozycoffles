@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+
+		<title>Croffles</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Croffles</h1>
+				<p class="section-subtitle"></p>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Croffles</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+	</body>
+	<script>
+		const crofflesMenuItems = [
+			{
+				src: "../assets/Food/Food/Croffles/Almond Nutella 2.png",
+				alt: "Almond Nutella",
+				label: "Almond Nutella",
+				price: "₱155.50",
+				description:
+					"A buttery croffle topped with a generous spread of rich Nutella and sprinkled with crunchy almond slices. Perfectly balanced between sweet and nutty, this treat is ideal for breakfast or a delightful snack.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Bananutella 2.png",
+				alt: "Bananutella",
+				label: "Bananutella",
+				price: "₱155.00",
+				description:
+					"A delectable fusion of fresh banana slices layered on a crisp croffle with a smooth Nutella drizzle. A perfect mix of fruity sweetness and chocolatey indulgence.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Biscoff Cream 2.png",
+				alt: "Biscoff Cream",
+				label: "Biscoff Cream",
+				price: "₱125.00",
+				description:
+					"Enjoy the creamy richness of Biscoff spread on a warm, flaky croffle, topped with a dusting of Biscoff crumbs for added texture. A must-try for Biscoff lovers!",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Graham S_mores 2.png",
+				alt: "Graham S_mores",
+				label: "Graham S'mores",
+				price: "₱150.00",
+				description:
+					"A delicious twist on the classic s'mores dessert. This croffle features gooey marshmallows, melted chocolate, and crushed graham crackers for a nostalgic treat.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Oreo Chocolate_(1).png",
+				alt: "Oreo Chocolate",
+				label: "Oreo Chocolate",
+				price: "₱145.00",
+				description:
+					"A rich and chocolatey croffle topped with crushed Oreo cookies and drizzled with velvety chocolate sauce. Perfect for chocolate lovers who crave a crunchy twist.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Strawberry Cream.png",
+				alt: "Strawberry Cream",
+				label: "Strawberry Cream",
+				price: "₱165.00",
+				description:
+					"A delightful croffle topped with fresh, juicy strawberries and a dollop of sweet cream. Light and refreshing, it's a perfect start to your morning.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		// Dynamically add the breakfast menu items
+		crofflesMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+		<li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+			<a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+			<div class="menu-card">
+			<img src="${item.src}" alt="${item.alt}" />
+			<div class="overlay">
+			<p>${item.label}</p>
+			<p>${item.price}</p>
+			<div class="rating">
+				${"★".repeat(Math.floor(item.rating))}
+				${item.rating % 1 !== 0 ? "☆" : ""}
+			</div>
+			</div>
+			</div>
+			</a>
+		</li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = crofflesMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS after adding the content dynamically
+		AOS.init({
+			duration: 1000, // Set animation duration
+			easing: "ease", // Easing function
+			once: true, // Trigger animation only once
+		});
+	</script>
+</html>

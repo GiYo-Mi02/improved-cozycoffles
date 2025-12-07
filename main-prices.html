@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Item Details</title>
+		<link rel="stylesheet" href="./assets/css/style.css" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+		/>
+		<link rel="shortcut icon" href="./assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			/* Buttons style */
+			.btn {
+				display: inline-block; /* Keeps the buttons inline */
+				margin: 10px; /* Adds margin between buttons */
+				padding: 10px 20px;
+			}
+
+			.btn:hover {
+				color: black;
+			}
+
+			.btn.order-button {
+				color: black;
+				background-color: var(--gold-crayola);
+			}
+
+			/* Optional: You can also align them to the center (if needed) */
+			.btn-container {
+				text-align: center; /* Centers the buttons */
+			}
+
+			.btn.order-button::before {
+				content: "";
+				position: absolute;
+				top: -2000%;
+				left: 0;
+				width: 1000%;
+				height: 2000%;
+				background-color: black;
+				transition: top 0.7s ease;
+				margin-left: 85px;
+			}
+
+			.btn.order-button:hover {
+				color: #fff;
+			}
+
+			.btn.order-button:hover::before {
+				top: 0;
+			}
+
+			.thumbnails {
+				display: flex;
+				justify-content: center;
+				gap: 15px; /* Increase gap for larger thumbnails */
+				margin-top: 20px;
+				margin-left: -20px;
+				flex-wrap: wrap; /* Allows thumbnails to wrap on smaller screens */
+			}
+
+			.thumbnails img {
+				width: 190px; /* Increased width */
+				height: 250px; /* Increased height */
+				object-fit: cover;
+				border-radius: 8px; /* Slightly larger rounding */
+				cursor: pointer;
+				border: 2px solid transparent;
+				position: relative;
+			}
+
+			.thumbnails img:hover {
+				border-color: hsl(38, 61%, 73%);
+				transition: all 0.3s ease-in;
+			}
+
+			.thumbnails img::after {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.5);
+				opacity: 0;
+				transition: opacity 0.3s ease;
+				border-radius: 8px;
+			}
+
+			.thumbnails img:hover::after {
+				opacity: 1;
+			}
+
+			/* Modal styles */
+			.modal {
+				display: none; /*Hidden by default  */
+				position: fixed;
+				z-index: 1;
+				left: 0;
+				top: 0;
+				width: 100%;
+				height: 100%;
+				background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+				overflow: auto;
+				padding-top: 100px;
+				overflow: hidden;
+			}
+
+			.modal-content {
+				background-color: hsla(0, 0%, 0%, 0.8);
+				margin: auto;
+				padding: 20px;
+				border: 1px solid #888;
+				width: 80%;
+				align-items: center;
+				max-width: 400px;
+				text-align: center;
+				color: #fff;
+				border: 3px solid hsl(38, 61%, 73%);
+				overflow: hidden;
+			}
+
+			.modal-header {
+				font-size: 1.5rem;
+				font-weight: bold;
+				margin-bottom: 20px;
+			}
+
+			.modal-body {
+				font-size: 1.2rem;
+				margin-bottom: 20px;
+			}
+
+			.close {
+				color: #fff;
+				float: right;
+				font-size: 28px;
+				font-weight: bold;
+			}
+
+			.close:hover,
+			.close:focus {
+				color: black;
+				text-decoration: none;
+				cursor: pointer;
+			}
+
+			/* Responsive styles for smaller screens */
+			@media screen and (max-width: 480px) {
+				.modal-content {
+					width: 90%;
+				}
+			}
+
+			/* Responsive Design */
+			@media screen and (max-width: 768px) {
+				.thumbnails img {
+					width: 150px; /* Smaller thumbnails on tablet */
+					height: 200px; /* Smaller height for tablets */
+				}
+
+				.special-dish-banner img {
+					width: 100%; /* Make the main image responsive */
+				}
+
+				.container {
+					padding: 20px; /* Make sure the content is properly padded */
+				}
+			}
+
+			@media screen and (max-width: 480px) {
+				.thumbnails img {
+					width: 120px; /* Even smaller thumbnails for mobile */
+					height: 160px; /* Smaller height for mobile */
+					margin: 0 auto; /* Center the thumbnails */
+					display: block; /* Make thumbnails block-level to enable centering */
+				}
+
+				h2 {
+					text-align: center; /* Center the heading */
+				}
+
+				p.section-subtitle {
+					text-align: center; /* Center the subtitle */
+				}
+
+				.special-dish-banner img {
+					width: 100%; /* Ensure main image fits mobile screen */
+					height: auto; /* Maintain aspect ratio */
+				}
+
+				.btn {
+					width: 100%; /* Make buttons full width on mobile */
+					padding: 15px 0;
+					font-size: 16px;
+					margin: 10px 0; /* Add margin between buttons */
+				}
+
+				.thumbnails {
+					margin-left: 0; /* Remove the negative margin */
+					justify-content: center; /* Center the thumbnails horizontally */
+					gap: 10px; /* Optional: Adjust gap between thumbnails */
+				}
+
+				.special-dish-content {
+					padding: 20px; /* Ensure there's padding around the content */
+				}
+
+				.container {
+					text-align: center; /* Center the text inside the container */
+				}
+
+				.btn {
+					margin-left: 500px;
+				}
+			}
+		</style>
+
+		<style>
+			.breadcrumb {
+				list-style: none;
+				display: flex;
+				font-size: 14px;
+				color: #6c757d;
+				margin-bottom: 40px;
+				font-family: Arial, Helvetica, sans-serif;
+			}
+
+			.breadcrumb li {
+				display: inline;
+				display: flex;
+			}
+
+			.breadcrumb li a {
+				text-decoration: none;
+				color: hsl(38, 61%, 73%);
+			}
+
+			.breadcrumb li a:hover {
+				text-decoration: underline;
+			}
+
+			.breadcrumb li + li::before {
+				content: " / ";
+				margin: 0 10px;
+				color: #6c757d;
+			}
+		</style>
+
+		<style>
+			.quantity {
+				display: flex;
+				border: 2px solid hsl(38, 61%, 73%);
+				border-radius: 4px;
+				overflow: hidden;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+				width: 30%;
+				margin-bottom: 20px;
+			}
+
+			.quantity button {
+				background-color: hsl(38, 61%, 73%);
+				color: #fff;
+				border: none;
+				cursor: pointer;
+				font-size: 20px;
+				width: 30px;
+				height: auto;
+				text-align: center;
+				transition: background-color 0.2s;
+				width: 100%;
+			}
+
+			.input-box {
+				width: 40px;
+				text-align: center;
+				border: none;
+				padding: 8px 10px;
+				font-size: 16px;
+				outline: none;
+				color: white;
+			}
+
+			/* Hide the number input spin buttons */
+			.input-box::-webkit-inner-spin-button,
+			.input-box::-webkit-outer-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+
+			/* Responsive styles for smaller screens */
+			@media (max-width: 768px) {
+				.quantity {
+					margin-left: 120px;
+					width: 50%;
+				}
+			}
+		</style>
+
+		<style>
+			.star-rating {
+				color: hsl(38, 61%, 73%);
+				font-size: 25px;
+			}
+		</style>
+	</head>
+	<body style="overflow: auto; height: 100%">
+		<section class="special-dish" aria-labelledby="dish-label">
+			<div class="special-dish-banner">
+				<img id="item-image" src="" alt="" class="img-cover" />
+			</div>
+
+			<div class="special-dish-content bg-black-10">
+				<div class="container">
+					<nav aria-label="Breadcrumb">
+						<ul class="breadcrumb">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="menu.html">Menu</a></li>
+							<li>
+								<button onclick="history.go(-1)" style="color: hsl(38, 61%, 73%)">
+									Categories
+								</button>
+							</li>
+							<li>Menu-Prices</li>
+						</ul>
+					</nav>
+					<p class="section-subtitle label-2">Menu Description</p>
+					<h2 id="item-name" class="headline-1 section-title"></h2>
+					<p id="item-description" class="section-text"></p>
+					<div class="wrapper">
+						<del class="del body-3" id="original-price"></del>
+						<span class="span body-1" id="item-price" style="margin-left: -20px"></span>
+						<span class="span body-1" id="item-price" style="margin-left: -20px"></span>
+						<div id="item-rating" class="star-rating"></div>
+					</div>
+					<div class="quantity">
+						<button class="minus" aria-label="Decrease">&minus;</button>
+						<input type="number" class="input-box" value="1" min="1" max="100" />
+						<button class="plus" aria-label="Increase">&plus;</button>
+					</div>
+					<div style="display: flex">
+						<button class="btn back-button" onclick="history.back()">Back</button>
+
+						<button class="btn order-button" id="addOrderBtn" style="margin-left: 20px">
+							Add to Basket
+						</button>
+					</div>
+				</div>
+			</div>
+			<!-- Modal structure -->
+			<div id="myModal" class="modal">
+				<div class="modal-content">
+					<span id="closeModal" class="close">&times;</span>
+					<div class="modal-header">
+						<h2>Item Added</h2>
+					</div>
+					<div class="modal-body">
+						<p style="font-size: 16px">Your item has been added to the basket.</p>
+					</div>
+					<div class="modal-footer">
+						<!-- <button class="btn">Proceed to Checkout</button> -->
+						<button class="btn" id="closeModalBtn">Close</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<script>
+			// Retrieve item data from localStorage
+			const itemData = JSON.parse(localStorage.getItem("selectedItem"));
+
+			if (itemData) {
+				// Populate the main details
+				document.getElementById("item-name").textContent = itemData.label;
+				document.getElementById("item-image").src = itemData.src;
+				document.getElementById("item-image").alt = itemData.alt;
+				document.getElementById("item-description").textContent = itemData.description;
+				document.getElementById("item-price").textContent = `${itemData.price}`;
+				document.getElementById("original-price").textContent = itemData.originalPrice
+					? `${itemData.originalPrice}`
+					: "";
+
+				// Add rating as stars
+				if (itemData.rating) {
+					const ratingElement = document.getElementById("item-rating");
+					const fullStars = Math.floor(itemData.rating); // Round down to the nearest whole number
+
+					// Create star icons
+					let starsHTML = "";
+					for (let i = 0; i < fullStars; i++) {
+						starsHTML += "\u2605"; // Unicode for a filled star (★)
+					}
+					for (let i = fullStars; i < 5; i++) {
+						starsHTML += "\u2606"; // Unicode for an empty star (☆)
+					}
+
+					ratingElement.innerHTML = starsHTML;
+				}
+			} else {
+				document.body.innerHTML = "<h2 style='text-align: center;'>No item selected</h2>";
+			}
+
+			// Modal functionality
+			const modal = document.getElementById("myModal");
+			const closeModal = document.getElementById("closeModal");
+			const addOrderBtn = document.getElementById("addOrderBtn");
+			const closeModalBtn = document.getElementById("closeModalBtn");
+
+			// Show the modal when "Add to Order" is clicked
+			addOrderBtn.addEventListener("click", function () {
+				modal.style.display = "block"; // Show the modal
+			});
+
+			// Close the modal when the close button is clicked (span or Close button)
+			closeModal.addEventListener("click", function () {
+				modal.style.display = "none"; // Hide the modal
+			});
+
+			closeModalBtn.addEventListener("click", function () {
+				modal.style.display = "none"; // Hide the modal when "Close" button is clicked
+			});
+
+			// Close the modal if the user clicks outside of the modal content
+			window.addEventListener("click", function (event) {
+				if (event.target === modal) {
+					modal.style.display = "none"; // Hide the modal if clicked outside
+				}
+			});
+
+			// Prevent page refresh on button clicks (optional)
+			document.querySelectorAll("button").forEach((button) => {
+				button.addEventListener("click", (event) => {
+					event.preventDefault();
+				});
+			});
+		</script>
+
+<script>
+	(function () {
+		const quantityContainer = document.querySelector(".quantity");
+		const minusBtn = quantityContainer.querySelector(".minus");
+		const plusBtn = quantityContainer.querySelector(".plus");
+		const inputBox = quantityContainer.querySelector(".input-box");
+
+		updateButtonStates();
+
+		quantityContainer.addEventListener("click", handleButtonClick);
+		inputBox.addEventListener("input", handleQuantityChange);
+
+		function updateButtonStates() {
+			const value = parseInt(inputBox.value);
+			minusBtn.disabled = value <= 1;
+			plusBtn.disabled = value >= parseInt(inputBox.max);
+		}
+
+		function handleButtonClick(event) {
+			if (event.target.classList.contains("minus")) {
+				decreaseValue();
+			} else if (event.target.classList.contains("plus")) {
+				increaseValue();
+			}
+		}
+
+		function decreaseValue() {
+			let value = parseInt(inputBox.value);
+			value = isNaN(value) ? 1 : Math.max(value - 1, 1);
+			inputBox.value = value;
+			updateButtonStates();
+			handleQuantityChange();
+		}
+
+		function increaseValue() {
+			let value = parseInt(inputBox.value);
+			value = isNaN(value) ? 1 : Math.min(value + 1, parseInt(inputBox.max));
+			inputBox.value = value;
+			updateButtonStates();
+			handleQuantityChange();
+		}
+
+		function handleQuantityChange() {
+			let value = parseInt(inputBox.value);
+			value = isNaN(value) ? 1 : value;
+
+			// Execute your code here based on the updated quantity value
+			console.log("Quantity changed:", value);
+		}
+	})();
+</script>
+	</body>
+</html>

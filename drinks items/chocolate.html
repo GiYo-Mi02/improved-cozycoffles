@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Chocolates</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Chocolates</h1>
+				<p class="section-subtitle"></p>
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Chocolates</li>
+					</ul>
+				</nav>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+	</body>
+	<script>
+		const chocolatesMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Chocolate/Hot Chocolate 1.png.png",
+				alt: "Hot Chocolate",
+				label: "Hot Chocolate",
+				price: "₱145.00",
+				description:
+					"A rich, velvety hot chocolate made with premium cocoa, offering a smooth and creamy texture in every sip. Perfectly balanced sweetness and depth of flavor, ideal for those looking to indulge in a warm, comforting beverage on a cold day.",
+				link: "../main-prices.html", // Destination link
+				rating: 5,
+			},
+			{
+				src: "../assets/Drinks/Drinks/Chocolate/Hot White Chocolate 1.png.png",
+				alt: "Hot White Chocolate",
+				label: "Hot White Chocolate",
+				price: "₱100.00",
+				description:
+					"A smooth and creamy white hot chocolate, made with high-quality white chocolate and milk, delivering a rich and decadent sweetness. The perfect choice for those who prefer a sweeter and more indulgent chocolate experience.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		// Dynamically add the breakfast menu items
+		chocolatesMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+        <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+        <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}" />
+            <div class="overlay">
+            <p>${item.label}</p>
+            <p>${item.price}</p>
+			<div class="rating">
+				${"★".repeat(Math.floor(item.rating))}
+				${item.rating % 1 !== 0 ? "☆" : ""}
+			</div>
+            </div>
+        </div>
+        </a>
+    </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = chocolatesMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

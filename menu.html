@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="./assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="./assets/css/style.css" />
+
+		<title>All Menu</title>
+
+		<!-- Style for HTML -->
+		<style>
+			/* Default styling for larger screens (desktops) */
+			::-webkit-scrollbar {
+				width: 5px;
+			}
+
+			::-webkit-scrollbar-track {
+				background-color: transparent;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background-color: hsl(38, 61%, 73%);
+			}
+
+			html {
+				scroll-behavior: smooth;
+				font-family: "Forum", cursive;
+				overflow: auto;
+			}
+
+			body {
+				background-color: hsla(40, 12%, 5%, 1);
+				margin: 0;
+				padding: 0;
+				color: white;
+				overflow-x: hidden;
+				min-height: 100vh; /* Ensure body spans the full screen height */
+				display: flex;
+				flex-direction: column;
+				height: 4200px;
+			}
+
+			section {
+				padding: 40px 20px;
+			}
+
+			.header {
+				z-index: 999;
+			}
+
+			h1 {
+				text-align: center;
+				color: white;
+				font-size: calc(1.6rem + 1.2vw);
+				margin-top: 160px;
+			}
+
+			.grid-list {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 30px; /* Increase spacing between items */
+				margin-top: 40px;
+				margin-left: -20px;
+			}
+
+			.menu-card {
+				position: relative;
+				border-radius: 15px;
+				overflow: hidden;
+				height: 450px; /* Larger card height */
+				box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Enhance shadow effect */
+				transition: transform 0.3s ease-in-out;
+				border: 2px solid hsl(38, 61%, 73%);
+			}
+
+			.menu-card img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+			}
+
+			.menu-card:hover img {
+				transform: scale(1.1); /* Slight zoom effect on hover */
+				filter: blur(5px); /* Blur the image */
+			}
+
+			.menu-card .overlays {
+				position: absolute;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				left: 0;
+				background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+				display: flex;
+				justify-content: center; /* Center vertically */
+				align-items: center; /* Center horizontally */
+				color: white;
+				text-align: center; /* Align text in the center */
+				padding: 10px;
+				transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+			}
+
+			.menu-card .overlays p {
+				margin: 0;
+				font-size: 3rem;
+				font-weight: bold;
+				transition: transform 0.3s ease-in-out, font-size 0.3s ease-in-out;
+				font-family: var(--fontFamily-forum);
+			}
+
+			.menu-card:hover .overlays p {
+				transform: scale(1.2); /* Enlarge the text */
+				color: hsl(38, 61%, 73%);
+			}
+
+			.menu-card:hover .overlays {
+				background: rgba(0, 0, 0, 0.5); /* Darken overlay */
+			}
+
+			/* Separator Style */
+			.section-subtitle::after {
+				content: url("./assets/images/separator.svg"); /* Ensure correct file path */
+				display: block;
+				width: 200px;
+				margin-inline: auto;
+				margin-block-start: 10px; /* Adjust vertical spacing for visibility */
+			}
+
+			.btn.reverse:hover {
+				color: #fff;
+				transition: all 1s ease;
+			}
+
+			/* Shape styles */
+			.shape {
+				position: absolute;
+				z-index: -1; /* Place behind content */
+				animation: move 5s linear infinite;
+			}
+
+			.shape-2 {
+				top: 20%;
+				left: -10%;
+			}
+
+			.shape-3 {
+				bottom: 10%;
+				right: -10%;
+			}
+
+			.shape-4 {
+				top: 1000px;
+				left: -10%;
+			}
+
+			.shape-5 {
+				top: 1000px; /* Adjust as needed */
+				right: 0;
+				z-index: -1;
+			}
+
+			@keyframes move {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(30px);
+				}
+			}
+
+			/* Tablet view */
+			@media (max-width: 1024px) {
+				.grid-list {
+					grid-template-columns: repeat(2, 1fr); /* 2 columns for tablet screens */
+					gap: 60px; /* Reduce gap */
+				}
+
+				.menu-card {
+					height: 400px; /* Adjust height of cards */
+				}
+
+				h1 {
+					font-size: calc(1.4rem + 1vw); /* Slightly smaller font for tablets */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1rem; /* Adjust font size for better readability on smaller screens */
+				}
+
+				.menu-card .overlay {
+					padding: 12px; /* Adjust padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 180px; /* Adjust separator width */
+				}
+
+				body {
+					height: 5150px;
+				}
+			}
+
+			/* Mobile view */
+			@media (max-width: 768px) {
+				.grid-list {
+					grid-template-columns: 1fr; /* Single column for mobile screens */
+					gap: 40px; /* Adjust gap for single column */
+				}
+
+				.menu-card {
+					height: 350px; /* Smaller card height for mobile */
+				}
+
+				h1 {
+					font-size: calc(1.2rem + 1.5vw); /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1.5rem; /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay {
+					padding: 10px; /* Reduce padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 150px; /* Adjust separator width for mobile */
+				}
+
+				::-webkit-scrollbar {
+					width: 4px; /* Thinner scrollbar on mobile */
+				}
+				body {
+					height: 7050px;
+				}
+			}
+		</style>
+
+		<!-- Style for BreadCrumbs -->
+		<style>
+			.breadcrumb {
+				list-style: none;
+				display: flex;
+				font-size: 14px;
+				color: #6c757d;
+				margin-bottom: 40px;
+			}
+
+			.breadcrumb li {
+				display: inline;
+			}
+
+			.breadcrumb li a {
+				text-decoration: none;
+				color: var(--gold-crayola);
+			}
+
+			.breadcrumb li a:hover {
+				text-decoration: underline;
+			}
+
+			.breadcrumb li + li::before {
+				content: " / ";
+				margin: 0 10px;
+				color: #6c757d;
+			}
+		</style>
+		<!-- Style for Carousel -->
+		<style>
+			/* Container for the carousel */
+			.carousel-container {
+				position: relative;
+				width: 100%;
+				margin: auto;
+				overflow: hidden;
+				border: 4px solid var(--gold-crayola);
+				border-radius: 10px;
+			}
+
+			/* Style for the carousel */
+			.carousel {
+				display: flex;
+				transition: transform 0.5s ease-in-out;
+				height: 500px; /* Define the height of the carousel */
+			}
+
+			/* Images inside the carousel */
+			.carousel img {
+				width: 100%;
+				height: 100%; /* Make the image fill the height of the carousel */
+				object-fit: cover; /* Ensure the image scales proportionally and fills the space */
+				flex-shrink: 0;
+			}
+
+			/* Style for the navigation buttons */
+			.prev,
+			.next {
+				position: absolute;
+				top: 50%;
+				background-color: var(--gold-crayola);
+				color: white;
+				border: none;
+				padding: 15px;
+				cursor: pointer;
+				font-size: 18px;
+				transform: translateY(-50%);
+				z-index: 100;
+				border-radius: 5px;
+				display: none;
+			}
+
+			.prev {
+				left: 10px;
+			}
+
+			.next {
+				right: 10px;
+			}
+
+			/* Desktop layout: 3 images per slide */
+			.carousel {
+				flex-wrap: wrap;
+			}
+
+			.carousel img {
+				width: calc(100% / 3);
+			}
+
+			/* Mobile layout: 1 image per slide */
+			@media (max-width: 600px) {
+				.carousel {
+					flex-wrap: nowrap;
+				}
+
+				.carousel img {
+					width: 100%;
+				}
+
+				.prev,
+				.next {
+					padding: 10px;
+					font-size: 16px;
+					display: block;
+				}
+			}
+		</style>
+
+		<!-- Style for Lazy Load -->
+		<style>
+			/* Loader for placeholders */
+			.lazy-placeholder {
+				display: inline-block;
+				width: 100%;
+				height: 200px; /* Adjust height as needed */
+				background: #f3f3f3;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.lazy-placeholder::after {
+				content: "";
+				display: block;
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				background: linear-gradient(90deg, #f3f3f3 25%, #e0e0e0 50%, #f3f3f3 75%);
+				background-size: 200% 100%;
+				animation: loading 1.5s infinite;
+			}
+
+			@keyframes loading {
+				from {
+					background-position: 200% 0;
+				}
+				to {
+					background-position: -200% 0;
+				}
+			}
+
+			.loaded {
+				background: none;
+				animation: none;
+			}
+		</style>
+	</head>
+	<!--- #TOP BAR-->
+
+	<div class="topbar">
+		<div class="container">
+			<address class="topbar-item">
+				<div class="icon">
+					<ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">
+					Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+				</span>
+			</address>
+
+			<div class="separator"></div>
+
+			<div class="topbar-item item-2">
+				<div class="icon">
+					<ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">Daily : 8.00 am to 10.00 pm</span>
+			</div>
+
+			<a href="tel:+11234567890" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">+1 123 456 7890</span>
+			</a>
+
+			<div class="separator"></div>
+
+			<a href="mailto:booking@restaurant.com" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">cozycoffles@gmail.com</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- - #HEADER-->
+
+	<header class="header" data-header>
+		<div class="container">
+			<a href="#" class="logo">
+				<img
+					src="./assets/images/Official Logo.png"
+					width="90"
+					height="50"
+					alt="Grilli - Home"
+				/>
+			</a>
+
+			<nav class="navbar" data-navbar>
+				<button class="close-btn" aria-label="close menu" data-nav-toggler>
+					<ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+				</button>
+
+				<a href="#" class="logo">
+					<img
+						src="./assets/images/Official Logo.png"
+						width="70"
+						height="50"
+						alt="Grilli - Home"
+					/>
+				</a>
+
+				<ul class="navbar-list" style="margin-left: 60px">
+					<li class="navbar-item">
+						<a href="index.html" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Home</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#menu" class="navbar-link hover-underline active">
+							<div class="separator"></div>
+
+							<span class="span">Menus</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="aboutus.html" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">About Us</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="blog.html" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Blogs</span>
+						</a>
+					</li>
+
+				</ul>
+
+				<div class="text-center">
+					<p class="headline-1 navbar-title">Visit Us</p>
+
+					<address class="body-4">
+						Lot 18-B Block 62 Floraville St. Zone 1 <br />
+						Rizal, Taguig 1208
+					</address>
+
+					<p class="body-4 navbar-text">Open: 9.30 am - 2.30pm</p>
+
+					<a href="mailto:booking@grilli.com" class="body-4 sidebar-link"
+						>booking@grilli.com</a
+					>
+
+					<div class="separator"></div>
+
+					<p class="contact-label">Booking Request</p>
+
+					<a href="tel:+88123123456" class="body-1 contact-number hover-underline">
+						+88-123-123456
+					</a>
+				</div>
+			</nav>
+
+			<a href="CheckoutPage.html" class="btn btn-secondary">
+				<span class="text text-1">Checkout! </span>
+
+				<span class="text text-2" aria-hidden="true">Pay Here! </span>
+			</a>
+
+			<button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+				<span class="line line-1"></span>
+				<span class="line line-2"></span>
+				<span class="line line-3"></span>
+			</button>
+
+			<div class="overlay" data-nav-toggler data-overlay></div>
+		</div>
+	</header>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in" style="font-family: var(--fontFamily-forum)">All Menu</h1>
+				<p class="section-subtitle"></p>
+
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="index.html">Home</a></li>
+						<li>Menu</li>
+					</ul>
+				</nav>
+
+				<h2 data-aos="zoom-in" style="margin-bottom: 30px">Favorites</h2>
+				<div class="carousel-container">
+					<div class="carousel">
+						<img src="./assets/Drinks/Drinks/Snapseed/ChocoMango.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/Coffee Frappe.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/1000018599-01.jpeg" alt="" />
+					</div>
+					<button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+					<button class="next" onclick="moveSlide(1)">&#10095;</button>
+				</div>
+
+				<h2 data-aos="zoom-in" style="margin-top: 50px">Foods</h2>
+				<ul class="grid-list food"></ul>
+
+				<h2 data-aos="zoom-in" style="margin-top: 100px">Drinks</h2>
+				<ul class="grid-list drinks"></ul>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="./index.html"
+				><span class="btn reverse text-2" aria-hidden="true">Back</span></a
+			>
+		</div>
+		<footer
+			class="footer section has-bg-image text-center"
+			style="background-image: url('./assets/images/pexels-guto-macedo-72150916-8444410.jpg')"
+		>
+			<div class="container">
+				<div class="footer-top grid-list">
+					<div class="footer-brand has-before has-after">
+						<a href="#" class="logo">
+							<img
+								src="./assets/images/Official Logo.png"
+								width="110"
+								height="50"
+								loading="lazy"
+								alt="grilli home"
+							/>
+						</a>
+
+						<address class="body-4">
+							Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+						</address>
+
+						<a href="mailto:cozycoffles@gmail.com" class="body-4 contact-link"
+							>cozycoffles@gmail.com</a
+						>
+
+						<a href="tel:+88123123456" class="body-4 contact-link"
+							>Booking Request : +88-123-123456</a
+						>
+
+						<p class="body-4">Open : 010:00 am - 03:00 am</p>
+
+						<div class="wrapper">
+							<div class="separator"></div>
+							<div class="separator"></div>
+							<div class="separator"></div>
+						</div>
+
+						<p class="title-1">Get News & Offers</p>
+
+						<p class="label-1">Subscribe us & Get <span class="span">25% Off.</span></p>
+
+						<form action="" class="input-wrapper">
+							<div class="icon-wrapper">
+								<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+
+								<input
+									type="email"
+									name="email_address"
+									placeholder="Your email"
+									autocomplete="off"
+									class="input-field"
+								/>
+							</div>
+
+							<button type="submit" class="btn btn-secondary">
+								<span class="text text-1">Subscribe</span>
+
+								<span class="text text-2" aria-hidden="true">Subscribe</span>
+							</button>
+						</form>
+					</div>
+
+					<ul class="footer-list">
+						<li>
+							<a href="index.html" class="label-2 footer-link hover-underline">Home</a>
+						</li>
+
+						<li>
+							<a href="menu.html" class="label-2 footer-link hover-underline">Menus</a>
+						</li>
+
+						<li>
+							<a href="aboutus.html" class="label-2 footer-link hover-underline">About Us</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Our Chefs</a>
+						</li>
+
+						<li>
+							<a href="#reservation" class="label-2 footer-link hover-underline">Contact</a>
+						</li>
+					</ul>
+
+					<ul class="footer-list">
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Facebook</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Instagram</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Twitter</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Youtube</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Google Map</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="footer-bottom">
+					<p class="copyright">
+						&copy; 2022 CozyCoffles All Rights Reserved | Crafted by
+						<a href="#" target="_blank" class="link">Group of Gonzales</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+	<!-- AOS JS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+	<!-- Your custom JavaScript -->
+	<script>
+		const menuItems = [
+			{
+				src: "./assets/Food/Food/All Day Breakfast/Beef Steak 1.png",
+				alt: "All Day Breakfast",
+				label: "All Day Breakfast",
+				link: "./Food Items/breakfast.html", // Add a link (you can replace this with actual URLs)
+			},
+			{
+				src: "./assets/Food/Food/Appetizers/Chicken Fingers 2.png",
+				alt: "Appetizers",
+				label: "Appetizers",
+				link: "./Food Items/appetizers.html",
+			},
+			{
+				src: "./assets/Food/Food/Croffles/Bananutella 2.png",
+				alt: "Croffles",
+				label: "Croffles",
+				link: "./Food Items/croffles.html",
+			},
+			{
+				src: "./assets/Food/Food/Overnight Oats/Blueberry Overnight Oats 2.png",
+				alt: "Overnight Oats",
+				label: "Overnight Oats",
+				link: "./Food Items/overnight-oats.html",
+			},
+			{
+				src: "./assets/Food/Food/Salad/Tuna Caesar Salad 1.png",
+				alt: "Salads",
+				label: "Salads",
+				link: "./Food Items/salad.html",
+			},
+			{
+				src: "./assets/Food/Food/Sandwiches/Ham & Egg Drop Toast 2.png",
+				alt: "Sandwiches",
+				label: "Sandwiches",
+				link: "./Food Items/sandwiches.html",
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list.food");
+
+		// Dynamically add the menu items
+		menuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+      <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link"> <!-- Wrap in an anchor tag -->
+            <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}" />
+            <div class="overlays" style='z-index='99''><p>${item.label}</p></div>
+            </div>
+        </a>
+        </li>`;
+		});
+
+		const drinksItems = [
+			{
+				src: "./assets/Drinks/Drinks/Chocolate/Hot Chocolate 2.png.png",
+				alt: "Chocolate",
+				label: "Chocolate",
+				link: "./Drinks Items/chocolate.html",
+			},
+			{
+				src: "./assets/Drinks/Drinks/Coffee/Hot Cafe Latte.png.png",
+				alt: "Coffee",
+				label: "Coffee",
+				link: "./Drinks Items/coffee.html",
+			},
+			{
+				src: "./assets/Drinks/Drinks/Frappe/Coffee Frappe.png.png",
+				alt: "Frappe",
+				label: "Frappe",
+				link: "./Drinks Items/frappe.html",
+			},
+			{
+				src: "./assets/Drinks/Drinks/Matcha/Matcha Affogato .png.png",
+				alt: "Matcha",
+				label: "Matcha",
+				link: "./Drinks Items/matcha.html",
+			},
+			{
+				src: "./assets/Drinks/Drinks/Tea/Apple Peach Tea.png.png",
+				alt: "Tea",
+				label: "Tea",
+				link: "./Drinks Items/tea.html",
+			},
+		];
+
+		const drinksList = document.querySelector(".grid-list.drinks");
+
+		// Dynamically add the drinks items
+		drinksItems.forEach((item, index) => {
+			drinksList.innerHTML += `
+      <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link"> <!-- Wrap in an anchor tag -->
+            <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}"  loading="lazy" />
+            <div class="overlays"><p>${item.label}</p></div>
+            </div>
+        </a>
+        </li>`;
+		});
+
+		// Initialize AOS after adding the content dynamically
+		AOS.init({
+			duration: 1000, // Set animation duration
+			easing: "ease", // Easing function
+			once: true, // Trigger animation only once
+		});
+	</script>
+
+	<!-- Carousel Javascript -->
+	<script>
+		let currentSlide = 0;
+		const slides = document.querySelectorAll(".carousel img");
+		const totalSlides = slides.length;
+
+		function moveSlide(direction) {
+			currentSlide += direction;
+			if (currentSlide >= Math.ceil(totalSlides / (imagesPerSlide * slidesPerView))) {
+				currentSlide = 0; // Loop back to the first image
+			} else if (currentSlide < 0) {
+				currentSlide = Math.ceil(totalSlides / (imagesPerSlide * slidesPerView)) - 1; // Loop back to the last image
+			}
+
+			updateCarousel();
+		}
+
+		// Function to update the carousel's position
+		function updateCarousel() {
+			const carousel = document.querySelector(".carousel");
+			carousel.style.transform = `translateX(-${(currentSlide * 100) / slidesPerView}%)`;
+		}
+
+		// Update the imagesPerSlide variable on window resize
+		window.addEventListener("resize", () => {
+			if (window.innerWidth <= 600) {
+				imagesPerSlide = 1;
+				slidesPerView = 1;
+				updateCarousel();
+			}
+		});
+	</script>
+
+	<script src="./assets/js/script.js"></script>
+
+	<script
+	type="module"
+	src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+></script>
+</html>

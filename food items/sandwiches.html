@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="../assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="stylesheet" href="../assets/css/menu_style.css" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Sandwiches</title>
+	</head>
+	<body>
+		<section aria-label="menu" id="menu">
+			<div class="container">
+				<h1 data-aos="zoom-in">Menu - Sandwiches</h1>
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="../index.html">Home</a></li>
+						<li><a href="../menu.html">Menu</a></li>
+						<li>Sandwiches</li>
+					</ul>
+				</nav>
+				<p class="section-subtitle"></p>
+				<ul class="grid-list">
+					<!-- Menu Items -->
+				</ul>
+				<img
+					src="../assets/images/shape-5.png"
+					width="921"
+					height="1036"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-2 move-anim"
+					data-aos="slide-left"
+				/>
+				<img
+					src="../assets/images/shape-6.png"
+					width="343"
+					height="345"
+					loading="lazy"
+					alt="shape"
+					class="shape shape-3 move-anim"
+					data-aos="slide-right"
+				/>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; margin-bottom: 20px">
+			<a href="../menu.html"><span class="btn text-2" aria-hidden="true">Back</span></a>
+		</div>
+		<a href="../assets/Food/Food/Sandwiches/Overload Luncheon Meat Sandwich_.png"></a>
+	</body>
+	<script>
+		const sandwichesMenuItems = [
+			{
+				src: "../assets/Food/Food/Sandwiches/Grilled Cheese 2.png",
+				alt: "Grilled Cheese 2",
+				label: "Grilled Cheese 2",
+				price: "₱195.00",
+				description:
+					"A classic grilled cheese sandwich with perfectly toasted, golden-brown bread and a gooey, melted cheese filling. The crispy exterior and warm, savory center offer the ultimate comfort food experience, making this a delicious and satisfying choice for anyone craving something simple yet indulgent.",
+				link: "../main-prices.html", // Destination link
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Sandwiches/Ham & Cheese 2.png",
+				alt: "Ham & Cheese",
+				label: "Ham & Cheese",
+				price: "₱150.00",
+				description:
+					"A hearty sandwich filled with savory slices of ham and melted cheese between two soft, lightly toasted pieces of bread. The combination of salty ham and creamy cheese offers a perfect balance of flavors, ideal for a quick and satisfying meal at any time of the day.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+			{
+				src: "../assets/Food/Food/Sandwiches/Ham & Egg Drop Toast 2.png",
+				alt: "Ham & Egg Drop Toast",
+				label: "Ham & Egg Drop Toast",
+				price: "₱160.00",
+				description:
+					"A delightful twist on a traditional breakfast sandwich, featuring layers of savory ham and a perfectly cooked egg drop on toasted bread. The soft egg adds richness and moisture to the sandwich, creating a satisfying and flavorful breakfast option.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Sandwiches/Overload Chicken Sandwich 2.png",
+				alt: "Overload Chicken Sandwich",
+				label: "Overload Chicken Sandwich",
+				price: "₱175.00",
+				description:
+					"A hearty sandwich packed with seasoned grilled chicken, fresh vegetables, and a tangy sauce, all sandwiched between soft, toasted bread. This satisfying and flavorful sandwich offers a delicious balance of tender chicken, crunch, and zesty flavors, perfect for lunch or dinner.",
+				link: "../main-prices.html",
+				rating: 5,
+			},
+			{
+				src: "../assets/Food/Food/Sandwiches/Overload Luncheon Meat Sandwich_.png",
+				alt: "Overload Luncheon Meat Sandwich",
+				label: "Overload Luncheon Meat Sandwich",
+				price: "₱145.00",
+				description:
+					"This sandwich features a generous portion of luncheon meat, grilled to perfection and served between soft, toasted bread with a variety of fresh veggies. The savory and slightly salty luncheon meat complements the fresh ingredients, making for a satisfying and tasty meal.",
+				link: "../main-prices.html",
+				rating: 4,
+			},
+		];
+
+		const menuList = document.querySelector(".grid-list");
+
+		// Dynamically add the breakfast menu items
+		sandwichesMenuItems.forEach((item, index) => {
+			menuList.innerHTML += `
+        <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+        <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+        <div class="menu-card">
+            <img src="${item.src}" alt="${item.alt}" />
+            <div class="overlay">
+            <p>${item.label}</p>
+            <p>${item.price}</p>
+			<div class="rating">
+					${"★".repeat(Math.floor(item.rating))}
+					${item.rating % 1 !== 0 ? "☆" : ""}
+				</div>
+            </div>
+        </div>
+        </a>
+    </li>`;
+		});
+
+		// Store item details in localStorage when an item is clicked
+		function storeItemData(itemLabel) {
+			const item = sandwichesMenuItems.find((item) => item.label === itemLabel);
+			localStorage.setItem("selectedItem", JSON.stringify(item));
+		}
+
+		// Initialize AOS (for animation)
+		AOS.init({
+			duration: 1000,
+			easing: "ease",
+			once: true,
+		});
+	</script>
+</html>

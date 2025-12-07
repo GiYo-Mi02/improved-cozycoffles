@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="./assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+			integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+		<link rel="stylesheet" href="./assets/css/style.css" />
+
+		<title>All Menu</title>
+		<!-- All Style for this HTML -->
+		<style>
+			/* Default styling for larger screens (desktops) */
+			::-webkit-scrollbar {
+				width: 5px;
+			}
+
+			::-webkit-scrollbar-track {
+				background-color: transparent;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background-color: hsl(38, 61%, 73%);
+			}
+
+			html {
+				scroll-behavior: smooth;
+				font-family: "Forum", cursive;
+				overflow: auto;
+			}
+
+			body {
+				background-color: hsla(40, 12%, 5%, 1);
+				margin: 0;
+				padding: 0;
+				color: white;
+				overflow-x: hidden;
+				min-height: 100vh; /* Ensure body spans the full screen height */
+				display: flex;
+				flex-direction: column;
+				height: 4300px;
+			}
+
+			section {
+				padding: 40px 20px;
+			}
+
+			h1 {
+				text-align: center;
+				color: white;
+				font-size: calc(1.6rem + 1.2vw);
+				margin-top: 160px;
+			}
+
+			.grid-list {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 30px; /* Increase spacing between items */
+				margin-top: 40px;
+				margin-left: -20px;
+			}
+
+			.menu-cards {
+				position: relative;
+				border-radius: 15px;
+				overflow: hidden;
+				height: 450px; /* Larger card height */
+				box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Enhance shadow effect */
+				transition: transform 0.3s ease-in-out;
+				z-index: -1;
+			}
+
+			.menu-cards .overlays {
+				position: absolute;
+				top: 0;
+				right: 0;
+				bottom: 0; /* Ensure it covers the entire height */
+				left: 0;
+				background: rgba(0, 0, 0, 0.5); /* Darker semi-transparent black overlay */
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end; /* Align content to the bottom */
+				padding: 10px;
+				color: white;
+				text-align: left; /* Align text to the left */
+				z-index: 9;
+			}
+
+			.menu-cards img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+			}
+
+			.menu-cards:hover img {
+				transform: scale(1.1); /* Slight zoom effect on hover */
+			}
+
+			.menu-cards .overlay .name-price {
+				display: flex;
+				justify-content: flex-end; /* Align name and price to the right */
+				align-items: flex-end; /* Align items to the bottom */
+				width: 100%;
+			}
+
+			.menu-cards .overlay .name-price p {
+				margin: 5px 0;
+				font-size: 1.2rem;
+				font-weight: bold;
+				font-family: var(--fontFamily-forum);
+			}
+
+			.menu-cards .overlay .price {
+				font-size: 1rem;
+				color: hsl(38, 61%, 73%);
+				font-weight: bold;
+			}
+
+			.menu-card .overlay .star-rating {
+				position: absolute;
+				bottom: 10px; /* Position at the bottom */
+				left: 10px; /* Position to the left */
+				font-size: 1rem; /* Adjust size as needed */
+			}
+
+			.menu-card:hover .overlay p {
+				color: hsl(38, 61%, 73%);
+			}
+
+			/* Separator Style */
+			.section-subtitle::after {
+				content: url("./assets/images/separator.svg"); /* Ensure correct file path */
+				display: block;
+				width: 200px;
+				margin-inline: auto;
+				margin-block-start: 10px; /* Adjust vertical spacing for visibility */
+			}
+
+			.btn.reverse:hover {
+				color: #fff;
+				transition: all 1s ease;
+			}
+
+			/* Shape styles */
+			.shape {
+				position: absolute;
+				z-index: -1; /* Place behind content */
+				animation: move 5s linear infinite;
+			}
+
+			.shape-2 {
+				top: 20%;
+				left: -10%;
+			}
+
+			.shape-3 {
+				bottom: 10%;
+				right: -10%;
+			}
+
+			.shape-4 {
+				top: 1000px;
+				left: -10%;
+			}
+
+			.shape-5 {
+				top: 1000px; /* Adjust as needed */
+				right: 0;
+				z-index: -1;
+			}
+
+			@keyframes move {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(30px);
+				}
+			}
+
+			/* Tablet view */
+			@media (max-width: 1024px) {
+				.grid-list {
+					grid-template-columns: repeat(2, 1fr); /* 2 columns for tablet screens */
+					gap: 60px; /* Reduce gap */
+				}
+
+				.menu-card {
+					height: 400px; /* Adjust height of cards */
+				}
+
+				h1 {
+					font-size: calc(1.4rem + 1vw); /* Slightly smaller font for tablets */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1rem; /* Adjust font size for better readability on smaller screens */
+				}
+
+				.menu-card .overlay {
+					padding: 12px; /* Adjust padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 180px; /* Adjust separator width */
+				}
+
+				body {
+					height: 5950px;
+				}
+			}
+
+			/* Mobile view */
+			@media (max-width: 768px) {
+				.grid-list {
+					grid-template-columns: 1fr; /* Single column for mobile screens */
+					gap: 40px; /* Adjust gap for single column */
+				}
+
+				.menu-card {
+					height: 350px; /* Smaller card height for mobile */
+				}
+
+				h1 {
+					font-size: calc(1.2rem + 1.5vw); /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1.5rem; /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay {
+					padding: 10px; /* Reduce padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 150px; /* Adjust separator width for mobile */
+				}
+
+				::-webkit-scrollbar {
+					width: 4px; /* Thinner scrollbar on mobile */
+				}
+
+				body {
+					height: 5850px;
+				}
+			}
+		</style>
+
+		<!-- Style for BreadCrumbs -->
+		<style>
+			.breadcrumb {
+				list-style: none;
+				display: flex;
+				font-size: 14px;
+				color: #6c757d;
+				margin-bottom: 40px;
+			}
+
+			.breadcrumb li {
+				display: inline;
+			}
+
+			.breadcrumb li a {
+				text-decoration: none;
+				color: var(--gold-crayola);
+			}
+
+			.breadcrumb li a:hover {
+				text-decoration: underline;
+			}
+
+			.breadcrumb li + li::before {
+				content: " / ";
+				margin: 0 10px;
+				color: #6c757d;
+			}
+		</style>
+
+		<!-- Style for Accordion + Icon -->
+		<style>
+			/* General Styles for Accordion */
+			.accordion-header {
+				cursor: pointer;
+				font-size: 1.5rem;
+				font-weight: bold;
+				margin: 20px 0;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				transition: color 0.3s ease;
+			}
+
+			.accordion-header:hover {
+				color: hsl(38, 61%, 73%);
+			}
+
+			.chevron {
+				font-size: 1.5rem;
+				transition: transform 0.3s ease; /* Smooth transition for chevron */
+			}
+
+			.accordion-content li {
+				padding: 8px 0;
+			}
+
+			/* Accordion content shown by default */
+			.accordion-content {
+				max-height: 1000px; /* Large value for smooth transition */
+				padding: 10px;
+				transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+				overflow: hidden;
+			}
+
+			/* Accordion content hidden */
+			.accordion-content.hidden {
+				max-height: 0; /* Collapse to 0 height */
+				padding: 0;
+			}
+
+			/* Chevron Rotation */
+			.accordion-header.active .chevron {
+				transform: rotate(180deg); /* Rotate chevron when active */
+			}
+
+			/* HR Line Styling */
+			.accordion hr {
+				border: none;
+				border-top: 2px solid #f5b300; /* Gold Crayola color */
+				margin: 20px 0;
+				opacity: 0; /* Initially hidden */
+				transition: opacity 0.3s ease; /* Smooth fade-in effect */
+			}
+
+			/* Show the hr line when accordion is collapsed */
+			.accordion-content.hidden + hr {
+				opacity: 1; /* Make the hr line visible when content is hidden */
+			}
+
+			.accordion i {
+				font-size: 30px;
+			}
+		</style>
+
+		<!-- Style for Search Bar -->
+		<style>
+			.search-container {
+				display: flex;
+				align-items: center;
+				background-color: transparent;
+				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+				width: 80%;
+				place-content: center;
+				margin: auto;
+			}
+
+			.search-input {
+				padding: 12px;
+				font-size: 1.5rem;
+				width: 100%;
+				color: white;
+				border: 2px solid hsl(38, 61%, 73%);
+			}
+
+			#search-btn:hover {
+				color: white;
+			}
+
+			.basket-link {
+				margin-left: 20px;
+				color: hsl(38, 61%, 73%); /* Gold Crayola color */
+				font-size: 2.7rem;
+				text-decoration: none;
+				transition: color 0.3s ease;
+			}
+		</style>
+
+		<!-- Style for Carousel -->
+		<style>
+			/* Container for the carousel */
+			.carousel-container {
+				position: relative;
+				width: 100%;
+				margin: auto;
+				overflow: hidden;
+			}
+
+			/* Style for the carousel */
+			.carousel {
+				display: flex;
+				transition: transform 0.5s ease-in-out;
+				height: 500px; /* Define the height of the carousel */
+			}
+
+			/* Images inside the carousel */
+			.carousel img {
+				width: 100%;
+				height: 100%; /* Make the image fill the height of the carousel */
+				object-fit: cover; /* Ensure the image scales proportionally and fills the space */
+				flex-shrink: 0;
+			}
+
+			/* Style for the navigation buttons */
+			.prev,
+			.next {
+				position: absolute;
+				top: 50%;
+				background-color: rgba(0, 0, 0, 0.5);
+				color: white;
+				border: none;
+				padding: 15px;
+				cursor: pointer;
+				font-size: 18px;
+				transform: translateY(-50%);
+				z-index: 100;
+			}
+
+			.prev {
+				left: 10px;
+			}
+
+			.next {
+				right: 10px;
+			}
+
+			/* Hide buttons on small screens */
+			@media (max-width: 600px) {
+				.prev,
+				.next {
+					padding: 10px;
+					font-size: 16px;
+				}
+			}
+		</style>
+
+		<!-- Style for Pagination -->
+		<style>
+			.pagination-btn {
+				display: inline-block;
+				padding: 10px 15px;
+				margin: 0;
+				text-decoration: none;
+				border: 1px solid var(--gold-crayola);
+				color: var(--gold-crayola);
+				border-radius: 5px;
+				transition: background-color 0.3s ease;
+				transition: all 0.3s ease-in-out;
+			}
+
+			.pagination-btn.active {
+				background-color: transparent;
+				border: 1px solid var(--gold-crayola);
+				pointer-events: none;
+				color: #fff;
+				background-color: var(--gold-crayola);
+			}
+		</style>
+	</head>
+	<!--- #TOP BAR-->
+
+	<div class="topbar">
+		<div class="container">
+			<address class="topbar-item">
+				<div class="icon">
+					<ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">
+					Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+				</span>
+			</address>
+
+			<div class="separator"></div>
+
+			<div class="topbar-item item-2">
+				<div class="icon">
+					<ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">Daily : 8.00 am to 10.00 pm</span>
+			</div>
+
+			<a href="tel:+11234567890" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">+1 123 456 7890</span>
+			</a>
+
+			<div class="separator"></div>
+
+			<a href="mailto:booking@restaurant.com" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">cozycoffles@gmail.com</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- - #HEADER-->
+
+	<header class="header" data-header>
+		<div class="container">
+			<a href="#" class="logo">
+				<img
+					src="./assets/images/Official Logo.png"
+					width="90"
+					height="50"
+					alt="Grilli - Home"
+				/>
+			</a>
+
+			<nav class="navbar" data-navbar>
+				<button class="close-btn" aria-label="close menu" data-nav-toggler>
+					<ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+				</button>
+
+				<a href="#" class="logo">
+					<img
+						src="./assets/images/Official Logo.png"
+						width="70"
+						height="50"
+						alt="Grilli - Home"
+					/>
+				</a>
+
+				<ul class="navbar-list" style="margin-left: 60px">
+					<li class="navbar-item">
+						<a href="./index.html" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Home</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#menu" class="navbar-link hover-underline active">
+							<div class="separator"></div>
+
+							<span class="span">Menus</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#about" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">About Us</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#event" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Blogs</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#reservation" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Contact</span>
+						</a>
+					</li>
+				</ul>
+
+				<div class="text-center">
+					<p class="headline-1 navbar-title">Visit Us</p>
+
+					<address class="body-4">
+						Lot 18-B Block 62 Floraville St. Zone 1 <br />
+						Rizal, Taguig 1208
+					</address>
+
+					<p class="body-4 navbar-text">Open: 9.30 am - 2.30pm</p>
+
+					<a href="mailto:booking@grilli.com" class="body-4 sidebar-link"
+						>booking@grilli.com</a
+					>
+
+					<div class="separator"></div>
+
+					<p class="contact-label">Booking Request</p>
+
+					<a href="tel:+88123123456" class="body-1 contact-number hover-underline">
+						+88-123-123456
+					</a>
+				</div>
+			</nav>
+
+			<a href="#" class="btn btn-secondary">
+				<span class="text text-1">Get Started</span>
+
+				<span class="text text-2" aria-hidden="true">Get Started</span>
+			</a>
+
+			<button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+				<span class="line line-1"></span>
+				<span class="line line-2"></span>
+				<span class="line line-3"></span>
+			</button>
+
+			<div class="overlay" data-nav-toggler data-overlay></div>
+		</div>
+	</header>
+	<body>
+		<section aria-label="menu" id="menu">
+			<h1 data-aos="zoom-in" style="font-family: var(--fontFamily-forum)">All Menu</h1>
+			<p class="section-subtitle"></p>
+
+			<div class="container">
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="index.html">Home</a></li>
+						<li>Menu</li>
+						<li>Page 1</li>
+					</ul>
+				</nav>
+
+				<!-- TODO: (Tatanggalin nalang muna cause we don't have much time) -->
+				<div class="search-container" style="margin-bottom: 40px">
+					<!-- Search Bar and Button -->
+					<input
+						type="text"
+						id="searchInput"
+						placeholder="Eg. Strawberry Cream"
+						class="search-input"
+					/>
+					<button id="search-btn" id="searchInput" class="btn btn-secondary">
+						Search
+					</button>
+
+					<!-- Basket Icon Link -->
+					<a href="#" class="basket-link">
+						<i class="fa-solid fa-basket-shopping"></i>
+					</a>
+				</div>
+				<ul id="searchResults" class="search-results"></ul>
+
+				<div class="carousel-container">
+					<div class="carousel">
+						<img src="./assets/Drinks/Drinks/Snapseed/ChocoMango.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/Coffee Frappe.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/1000018599-01.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/Matcha Freeze.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/ChocoBanana Swirl.jpeg" alt="" />
+					</div>
+					<button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+					<button class="next" onclick="moveSlide(1)">&#10095;</button>
+				</div>
+				<!-- All Day Breakfast Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						All Day Breakfast
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list breakfast accordion-content">
+						<!-- Menu items for All Day Breakfast go here -->
+					</ul>
+					<hr />
+				</div>
+
+				<!-- Appetizers Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						Appetizers
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list appetizers accordion-content">
+						<!-- Menu items for Appetizers go here -->
+					</ul>
+					<hr />
+				</div>
+
+				<!-- Croffles Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						Croffles
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list croffles accordion-content">
+						<!-- Menu items for Croffles go here -->
+					</ul>
+					<hr />
+				</div>
+			</div>
+		</section>
+		<div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px">
+			<a href="menu(1).html" class="pagination-btn active">1</a>
+			<a href="menu(2).html" class="pagination-btn">2</a>
+			<a href="menu(3).html" class="pagination-btn">3</a>
+			<a href="menu(4).html" class="pagination-btn">4</a>
+		</div>
+
+		<footer
+			class="footer section has-bg-image text-center"
+			style="background-image: url('./assets/images/pexels-guto-macedo-72150916-8444410.jpg')"
+		>
+			<div class="container">
+				<div class="footer-top grid-list">
+					<div class="footer-brand has-before has-after">
+						<a href="#" class="logo">
+							<img
+								src="./assets/images/Official Logo.png"
+								width="110"
+								height="50"
+								loading="lazy"
+								alt="grilli home"
+							/>
+						</a>
+
+						<address class="body-4">
+							Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+						</address>
+
+						<a href="mailto:cozycoffles@gmail.com" class="body-4 contact-link"
+							>cozycoffles@gmail.com</a
+						>
+
+						<a href="tel:+88123123456" class="body-4 contact-link"
+							>Booking Request : +88-123-123456</a
+						>
+
+						<p class="body-4">Open : 010:00 am - 03:00 am</p>
+
+						<div class="wrapper">
+							<div class="separator"></div>
+							<div class="separator"></div>
+							<div class="separator"></div>
+						</div>
+
+						<p class="title-1">Get News & Offers</p>
+
+						<p class="label-1">Subscribe us & Get <span class="span">25% Off.</span></p>
+
+						<form action="" class="input-wrapper">
+							<div class="icon-wrapper">
+								<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+
+								<input
+									type="email"
+									name="email_address"
+									placeholder="Your email"
+									autocomplete="off"
+									class="input-field"
+								/>
+							</div>
+
+							<button type="submit" class="btn btn-secondary">
+								<span class="text text-1">Subscribe</span>
+
+								<span class="text text-2" aria-hidden="true">Subscribe</span>
+							</button>
+						</form>
+					</div>
+
+					<ul class="footer-list">
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Home</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Menus</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">About Us</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Our Chefs</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Contact</a>
+						</li>
+					</ul>
+
+					<ul class="footer-list">
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Facebook</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Instagram</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Twitter</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Youtube</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Google Map</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="footer-bottom">
+					<p class="copyright">
+						&copy; 2022 CozyCoffles All Rights Reserved | Crafted by
+						<a href="#" target="_blank" class="link">Group of Gonzales</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+	<!-- AOS JS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+	<!-- Your custom JavaScript -->
+	<script>
+		const breakfastMenuItems = [
+			{
+				src: "../assets/Food/Food/All Day Breakfast/Beef Steak 1.png",
+				alt: "Beef Steak",
+				label: "Beef Steak",
+				price: "₱125.50",
+				rating: 4,
+				description:
+					"A tender cut of beef steak, grilled to perfection, with a sear that locks in all the juicy flavors. The meat is succulent, with a melt-in-your-mouth texture, while the savory seasoning enhances its natural richness. Served with a side that complements the beef, this dish is a hearty and satisfying choice for any breakfast lover.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/All Day Breakfast/Chicken Cordon Bleu 2.png",
+				alt: "Chicken Cordon Bleu",
+				label: "Chicken Cordon Bleu",
+				price: "₱130.90",
+				rating: 5,
+				description:
+					"A classic French dish, the chicken cordon bleu here features a perfectly breaded exterior, crunching to reveal tender, juicy chicken with a gooey, melted layer of cheese and ham. Each bite is a delightful mix of textures and flavors, making this dish a luxurious yet comforting choice for those seeking a rich breakfast.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/All Day Breakfast/Crispy Salmon Belly Strips 2.png",
+				alt: "Crispy Salmon Belly Strips",
+				label: "Crispy Salmon Belly Strips",
+				price: "₱128.67",
+				rating: 3,
+				description:
+					"Delicately fried salmon belly strips that are crisp on the outside while remaining tender and flavorful inside. The natural fattiness of the salmon enhances each bite, and the light, crispy batter provides the perfect crunch to balance the rich fish. Ideal for those looking for a light but satisfying breakfast with a touch of sophistication.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/All Day Breakfast/Lumpiang Shanghai 1.png",
+				alt: "Lumpiang Shanghai",
+				label: "Lumpiang Shanghai",
+				price: "₱120.00",
+				rating: 4,
+				description:
+					"These crispy, bite-sized rolls are filled with a savory mixture of pork, vegetables, and seasoning. Deep-fried to golden perfection, each piece offers a satisfying crunch, with the savory filling providing a delightful burst of flavor. Paired with a dipping sauce, this Filipino favorite makes for a great breakfast snack or appetizer, providing a satisfying crunch in every bite.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const appetizerMenuItems = [
+			{
+				src: "../assets/Food/Food/Appetizers/Chicken Fingers 2.png",
+				alt: "Chicken Fingers",
+				label: "Chicken Fingers",
+				price: "₱145.00",
+				rating: 4,
+				description:
+					"Golden-brown, crispy chicken fingers that provide a satisfying crunch with each bite. The tender chicken inside is perfectly cooked, while the side of dipping sauce offers a creamy, tangy contrast, elevating this classic comfort food to a whole new level. Ideal for those looking for a nostalgic, yet flavorful treat.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Appetizers/Mozzarella Sticks 2.png",
+				alt: "Mozzarella Sticks",
+				label: "Mozzarella Sticks",
+				price: "₱100.00",
+				rating: 4,
+				description:
+					"An indulgent, melt-in-your-mouth experience, these mozzarella sticks are fried to golden perfection, offering a delightful crisp on the outside while the cheese inside oozes with each pull. The accompanying marinara sauce adds a tangy, herb-infused kick that balances the rich, creamy cheese. Perfect for those craving a cheesy, savory bite.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Appetizers/Salted Egg French Fries_.png",
+				alt: "Salted Egg French Fries",
+				label: "Salted Egg French Fries",
+				price: "₱99.00",
+				rating: 5,
+				description:
+					"A daring twist on the traditional French fry, these crispy, golden fries are enveloped in a rich, salted egg yolk sauce that adds a burst of savory umami flavor. The texture is crisp and satisfying, and the saltiness of the egg complements the natural sweetness of the fries, creating a balanced and irresistible snack. A must-try for adventurous foodies looking for something unique and exciting.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const crofflesMenuItems = [
+			{
+				src: "../assets/Food/Food/Croffles/Almond Nutella 2.png",
+				alt: "Almond Nutella",
+				label: "Almond Nutella",
+				price: "₱155.50",
+				rating: 5,
+				description:
+					"A buttery croffle topped with a generous spread of rich Nutella and sprinkled with crunchy almond slices. Perfectly balanced between sweet and nutty, this treat is ideal for breakfast or a delightful snack.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Bananutella 2.png",
+				alt: "Bananutella",
+				label: "Bananutella",
+				price: "₱155.00",
+				rating: 5,
+				description:
+					"A delectable fusion of fresh banana slices layered on a crisp croffle with a smooth Nutella drizzle. A perfect mix of fruity sweetness and chocolatey indulgence.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Biscoff Cream 2.png",
+				alt: "Biscoff Cream",
+				label: "Biscoff Cream",
+				price: "₱125.00",
+				rating: 4,
+				description:
+					"Enjoy the creamy richness of Biscoff spread on a warm, flaky croffle, topped with a dusting of Biscoff crumbs for added texture. A must-try for Biscoff lovers!",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Graham S_mores 2.png",
+				alt: "Graham S'mores",
+				label: "Graham S'mores",
+				price: "₱150.00",
+				rating: 5,
+				description:
+					"A delicious twist on the classic s'mores dessert. This croffle features gooey marshmallows, melted chocolate, and crushed graham crackers for a nostalgic treat.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Oreo Chocolate_(1).png",
+				alt: "Oreo Chocolate",
+				label: "Oreo Chocolate",
+				price: "₱145.00",
+				rating: 4,
+				description:
+					"A rich and chocolatey croffle topped with crushed Oreo cookies and drizzled with velvety chocolate sauce. Perfect for chocolate lovers who crave a crunchy twist.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Food/Food/Croffles/Strawberry Cream.png",
+				alt: "Strawberry Cream",
+				label: "Strawberry Cream",
+				price: "₱165.00",
+				rating: 5,
+				description:
+					"A delightful croffle topped with fresh, juicy strawberries and a dollop of sweet cream. Light and refreshing, it's a perfect start to your morning.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const breakfastList = document.querySelector(".grid-list.breakfast");
+		const appetizerList = document.querySelector(".grid-list.appetizers");
+		const crofflesList = document.querySelector(".grid-list.croffles");
+
+		// Function to generate star rating HTML without half stars
+		function generateStarRating(rating) {
+			const fullStars = Math.floor(rating);
+			const emptyStars = 5 - fullStars;
+
+			return `
+        <span class="star-rating" style="color: hsl(38, 61%, 73%);">
+            ${"★".repeat(fullStars)}
+        </span>
+        `;
+		}
+
+		// Function to store item data to localStorage
+		function storeItemData(itemLabel, category) {
+			let selectedItem;
+			switch (category) {
+				case "breakfast":
+					selectedItem = breakfastMenuItems.find((item) => item.label === itemLabel);
+					break;
+				case "appetizers":
+					selectedItem = appetizerMenuItems.find((item) => item.label === itemLabel);
+					break;
+				case "croffles":
+					selectedItem = crofflesMenuItems.find((item) => item.label === itemLabel);
+					break;
+				default:
+					console.error("Invalid category");
+					return;
+			}
+			localStorage.setItem("selectedItem", JSON.stringify(selectedItem));
+		}
+
+		// Dynamically add the menu items for each category
+		function populateMenuItems(menuItems, container, category) {
+			menuItems.forEach((item, index) => {
+				container.innerHTML += `
+        <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+            <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${
+					item.label
+				}', '${category}')">
+                <div class="menu-cards">
+                    <img src="${item.src}" alt="${item.alt}" />
+                    <div class="overlays">
+                        <p>${item.label}</p>
+                        <p>${item.price}</p>
+                        ${generateStarRating(item.rating)}
+                    </div>
+                </div>
+            </a>
+        </li>`;
+			});
+		}
+
+		populateMenuItems(breakfastMenuItems, breakfastList, "breakfast");
+		populateMenuItems(appetizerMenuItems, appetizerList, "appetizers");
+		populateMenuItems(crofflesMenuItems, crofflesList, "croffles");
+	</script>
+
+	<!-- Script for Accordion -->
+	<script>
+		// Get all accordion headers
+		const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+		// Add click event listeners to toggle the accordion content
+		accordionHeaders.forEach((header) => {
+			header.addEventListener("click", function () {
+				const content = this.nextElementSibling; // The corresponding .accordion-content
+				const chevron = this.querySelector(".chevron"); // The chevron element
+
+				// Toggle the "hidden" class to show/hide the content
+				content.classList.toggle("hidden");
+
+				// Toggle the "active" class to rotate the chevron
+				this.classList.toggle("active");
+			});
+		});
+	</script>
+
+	<!-- Disable Search Function -->
+	<script>
+		// // Store item details in localStorage when an item is clicked
+		// function storeItemData(itemLabel) {
+		// 	const item =
+		// 		breakfastMenuItems.find((i) => i.label === itemLabel) ||
+		// 		appetizerMenuItems.find((i) => i.label === itemLabel) ||
+		// 		crofflesMenuItems.find((i) => i.label === itemLabel);
+		// 	if (item) {
+		// 		localStorage.setItem("selectedItem", JSON.stringify(item));
+		// 	}
+		// }
+
+		// // Function to render a menu item
+		// function renderSearchResult(item, index) {
+		// 	const listItem = document.createElement("li");
+		// 	listItem.classList.add("menu-item");
+		// 	listItem.setAttribute("data-aos", "fade-up");
+		// 	listItem.setAttribute("data-aos-delay", `${index * 100}`);
+
+		// 	listItem.innerHTML = `
+		// 	<a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+		// 	<div class="menu-cards">
+		// 		<img src="${item.src}" alt="${item.alt}" />
+		// 		<div class="overlays">
+		// 		<p>${item.label}</p>
+		// 		<p>${item.price}</p>
+		// 		${generateStarRating(item.rating)}
+		// 		</div>
+		// 	</div>
+		// 	</a>
+		// `;
+		// 	return listItem;
+		// }
+
+		// // Function to filter items and update search results
+		// function filterMenuItems(query) {
+		// 	const allItems = [...breakfastMenuItems, ...appetizerMenuItems, ...crofflesMenuItems];
+		// 	const filteredItems = allItems.filter((item) =>
+		// 		item.label.toLowerCase().includes(query.toLowerCase())
+		// 	);
+
+		// 	const searchResultsContainer = document.getElementById("searchResults");
+		// 	searchResultsContainer.innerHTML = ""; // Clear previous results
+
+		// 	// Render the filtered items
+		// 	filteredItems.forEach((item, index) => {
+		// 		const resultItem = renderSearchResult(item, index);
+		// 		searchResultsContainer.appendChild(resultItem);
+		// 	});
+		// }
+
+		// // Event listener for the search input
+		// document.getElementById("searchInput").addEventListener("input", (event) => {
+		// 	const query = event.target.value;
+		// 	filterMenuItems(query);
+		// });
+	</script>
+
+	<script>
+		let currentSlide = 0;
+		const slides = document.querySelectorAll(".carousel img");
+		const totalSlides = slides.length;
+
+		function moveSlide(direction) {
+			currentSlide += direction;
+			if (currentSlide >= totalSlides) {
+				currentSlide = 0; // Loop back to the first image
+			} else if (currentSlide < 0) {
+				currentSlide = totalSlides - 1; // Loop back to the last image
+			}
+
+			updateCarousel();
+		}
+
+		// Function to update the carousel's position
+		function updateCarousel() {
+			const carousel = document.querySelector(".carousel");
+			carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+		}
+
+		// Optional: Auto-play the carousel every 3 seconds
+		setInterval(() => {
+			moveSlide(1);
+		}, 5000);
+	</script>
+
+	<!-- Script for Pagination -->
+	<script>
+		// Extract the page number from the URL
+		const queryParams = new URLSearchParams(window.location.search);
+		const currentPage = queryParams.get("page") || 1;
+
+		// Add 'active' class to the current page
+		const paginationLinks = document.querySelectorAll(".pagination-btn");
+		paginationLinks.forEach((link) => {
+			if (link.getAttribute("href").includes(`page=${currentPage}`)) {
+				link.classList.add("active");
+			}
+		});
+	</script>
+
+	<script src="./assets/js/script.js"></script>
+</html>

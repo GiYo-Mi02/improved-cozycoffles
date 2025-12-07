@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="shortcut icon" href="./assets/images/Official Logo.png" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+			integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+		<link rel="stylesheet" href="./assets/css/style.css" />
+
+		<title>All Menu</title>
+		<!-- All Style for this HTML -->
+		<style>
+			/* Default styling for larger screens (desktops) */
+			::-webkit-scrollbar {
+				width: 5px;
+			}
+
+			::-webkit-scrollbar-track {
+				background-color: transparent;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background-color: hsl(38, 61%, 73%);
+			}
+
+			html {
+				scroll-behavior: smooth;
+				font-family: "Forum", cursive;
+				overflow: auto;
+			}
+
+			body {
+				background-color: hsla(40, 12%, 5%, 1);
+				margin: 0;
+				padding: 0;
+				color: white;
+				overflow-x: hidden;
+				min-height: 100vh; /* Ensure body spans the full screen height */
+				display: flex;
+				flex-direction: column;
+				height: 4850px;
+			}
+
+			section {
+				padding: 40px 20px;
+			}
+
+			h1 {
+				text-align: center;
+				color: white;
+				font-size: calc(1.6rem + 1.2vw);
+				margin-top: 160px;
+			}
+
+			.grid-list {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 30px; /* Increase spacing between items */
+				margin-top: 40px;
+				margin-left: -20px;
+			}
+
+			.menu-cards {
+				position: relative;
+				border-radius: 15px;
+				overflow: hidden;
+				height: 450px; /* Larger card height */
+				box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Enhance shadow effect */
+				transition: transform 0.3s ease-in-out;
+				z-index: -1;
+			}
+
+			.menu-cards .overlays {
+				position: absolute;
+				top: 0;
+				right: 0;
+				bottom: 0; /* Ensure it covers the entire height */
+				left: 0;
+				background: rgba(0, 0, 0, 0.5); /* Darker semi-transparent black overlay */
+				display: flex;
+				flex-direction: column;
+				justify-content: flex-end; /* Align content to the bottom */
+				padding: 10px;
+				color: white;
+				text-align: left; /* Align text to the left */
+				z-index: 9;
+			}
+
+			.menu-cards img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+			}
+
+			.menu-cards:hover img {
+				transform: scale(1.1); /* Slight zoom effect on hover */
+			}
+
+			.menu-cards .overlay .name-price {
+				display: flex;
+				justify-content: flex-end; /* Align name and price to the right */
+				align-items: flex-end; /* Align items to the bottom */
+				width: 100%;
+			}
+
+			.menu-cards .overlay .name-price p {
+				margin: 5px 0;
+				font-size: 1.2rem;
+				font-weight: bold;
+				font-family: var(--fontFamily-forum);
+			}
+
+			.menu-cards .overlay .price {
+				font-size: 1rem;
+				color: hsl(38, 61%, 73%);
+				font-weight: bold;
+			}
+
+			.menu-card .overlay .star-rating {
+				position: absolute;
+				bottom: 10px; /* Position at the bottom */
+				left: 10px; /* Position to the left */
+				font-size: 1rem; /* Adjust size as needed */
+			}
+
+			.menu-card:hover .overlay p {
+				color: hsl(38, 61%, 73%);
+			}
+
+			/* Separator Style */
+			.section-subtitle::after {
+				content: url("./assets/images/separator.svg"); /* Ensure correct file path */
+				display: block;
+				width: 200px;
+				margin-inline: auto;
+				margin-block-start: 10px; /* Adjust vertical spacing for visibility */
+			}
+
+			.btn.reverse:hover {
+				color: #fff;
+				transition: all 1s ease;
+			}
+
+			/* Shape styles */
+			.shape {
+				position: absolute;
+				z-index: -1; /* Place behind content */
+				animation: move 5s linear infinite;
+			}
+
+			.shape-2 {
+				top: 20%;
+				left: -10%;
+			}
+
+			.shape-3 {
+				bottom: 10%;
+				right: -10%;
+			}
+
+			.shape-4 {
+				top: 1000px;
+				left: -10%;
+			}
+
+			.shape-5 {
+				top: 1000px; /* Adjust as needed */
+				right: 0;
+				z-index: -1;
+			}
+
+			@keyframes move {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(30px);
+				}
+			}
+
+			/* Tablet view */
+			@media (max-width: 1024px) {
+				.grid-list {
+					grid-template-columns: repeat(2, 1fr); /* 2 columns for tablet screens */
+					gap: 60px; /* Reduce gap */
+				}
+
+				.menu-card {
+					height: 400px; /* Adjust height of cards */
+				}
+
+				h1 {
+					font-size: calc(1.4rem + 1vw); /* Slightly smaller font for tablets */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1rem; /* Adjust font size for better readability on smaller screens */
+				}
+
+				.menu-card .overlay {
+					padding: 12px; /* Adjust padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 180px; /* Adjust separator width */
+				}
+
+				body {
+					height: 5000px;
+				}
+			}
+
+			/* Mobile view */
+			@media (max-width: 768px) {
+				.grid-list {
+					grid-template-columns: 1fr; /* Single column for mobile screens */
+					gap: 40px; /* Adjust gap for single column */
+				}
+
+				.menu-card {
+					height: 350px; /* Smaller card height for mobile */
+				}
+
+				h1 {
+					font-size: calc(1.2rem + 1.5vw); /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay p {
+					font-size: 1.5rem; /* Smaller font size for mobile */
+				}
+
+				.menu-card .overlay {
+					padding: 10px; /* Reduce padding for better fit */
+				}
+
+				.section-subtitle::after {
+					width: 150px; /* Adjust separator width for mobile */
+				}
+
+				::-webkit-scrollbar {
+					width: 4px; /* Thinner scrollbar on mobile */
+				}
+
+				body {
+					height: 5850px;
+				}
+			}
+		</style>
+
+		<!-- Style for BreadCrumbs -->
+		<style>
+			.breadcrumb {
+				list-style: none;
+				display: flex;
+				font-size: 14px;
+				color: #6c757d;
+				margin-bottom: 40px;
+			}
+
+			.breadcrumb li {
+				display: inline;
+			}
+
+			.breadcrumb li a {
+				text-decoration: none;
+				color: var(--gold-crayola);
+			}
+
+			.breadcrumb li a:hover {
+				text-decoration: underline;
+			}
+
+			.breadcrumb li + li::before {
+				content: " / ";
+				margin: 0 10px;
+				color: #6c757d;
+			}
+		</style>
+
+		<!-- Style for Accordion + Icon -->
+		<style>
+			/* General Styles for Accordion */
+			.accordion-header {
+				cursor: pointer;
+				font-size: 1.5rem;
+				font-weight: bold;
+				margin: 20px 0;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				transition: color 0.3s ease;
+			}
+
+			.accordion-header:hover {
+				color: hsl(38, 61%, 73%);
+			}
+
+			.chevron {
+				font-size: 1.5rem;
+				transition: transform 0.3s ease; /* Smooth transition for chevron */
+			}
+
+			.accordion-content li {
+				padding: 8px 0;
+			}
+
+			/* Accordion content shown by default */
+			.accordion-content {
+				max-height: 1000px; /* Large value for smooth transition */
+				padding: 10px;
+				transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+				overflow: hidden;
+			}
+
+			/* Accordion content hidden */
+			.accordion-content.hidden {
+				max-height: 0; /* Collapse to 0 height */
+				padding: 0;
+			}
+
+			/* Chevron Rotation */
+			.accordion-header.active .chevron {
+				transform: rotate(180deg); /* Rotate chevron when active */
+			}
+
+			/* HR Line Styling */
+			.accordion hr {
+				border: none;
+				border-top: 2px solid #f5b300; /* Gold Crayola color */
+				margin: 20px 0;
+				opacity: 0; /* Initially hidden */
+				transition: opacity 0.3s ease; /* Smooth fade-in effect */
+			}
+
+			/* Show the hr line when accordion is collapsed */
+			.accordion-content.hidden + hr {
+				opacity: 1; /* Make the hr line visible when content is hidden */
+			}
+
+			.accordion i {
+				font-size: 30px;
+			}
+		</style>
+
+		<!-- Style for Search Bar -->
+		<!-- <style>
+			.search-container {
+				display: flex;
+				align-items: center;
+				background-color: transparent;
+				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+				width: 80%;
+				place-content: center;
+				margin: auto;
+			}
+
+			.search-input {
+				padding: 12px;
+				font-size: 1.5rem;
+				width: 100%;
+				color: white;
+				border: 2px solid hsl(38, 61%, 73%);
+			}
+
+			#search-btn:hover {
+				color: white;
+			}
+
+			.basket-link {
+				margin-left: 20px;
+				color: hsl(38, 61%, 73%); /* Gold Crayola color */
+				font-size: 2.7rem;
+				text-decoration: none;
+				transition: color 0.3s ease;
+			}
+		</style> -->
+
+		<!-- Style for Carousel -->
+		<style>
+			/* Container for the carousel */
+			.carousel-container {
+				position: relative;
+				width: 100%;
+				margin: auto;
+				overflow: hidden;
+			}
+
+			/* Style for the carousel */
+			.carousel {
+				display: flex;
+				transition: transform 0.5s ease-in-out;
+				height: 500px; /* Define the height of the carousel */
+			}
+
+			/* Images inside the carousel */
+			.carousel img {
+				width: 100%;
+				height: 100%; /* Make the image fill the height of the carousel */
+				object-fit: cover; /* Ensure the image scales proportionally and fills the space */
+				flex-shrink: 0;
+			}
+
+			/* Style for the navigation buttons */
+			.prev,
+			.next {
+				position: absolute;
+				top: 50%;
+				background-color: rgba(0, 0, 0, 0.5);
+				color: white;
+				border: none;
+				padding: 15px;
+				cursor: pointer;
+				font-size: 18px;
+				transform: translateY(-50%);
+				z-index: 100;
+			}
+
+			.prev {
+				left: 10px;
+			}
+
+			.next {
+				right: 10px;
+			}
+
+			/* Hide buttons on small screens */
+			@media (max-width: 600px) {
+				.prev,
+				.next {
+					padding: 10px;
+					font-size: 16px;
+				}
+			}
+		</style>
+
+		<!-- Style for Pagination -->
+		<style>
+			.pagination-btn {
+				display: inline-block;
+				padding: 10px 15px;
+				margin: 0;
+				text-decoration: none;
+				border: 1px solid var(--gold-crayola);
+				color: var(--gold-crayola);
+				border-radius: 5px;
+				transition: background-color 0.3s ease;
+				transition: all 0.3s ease-in-out;
+			}
+
+			.pagination-btn.active {
+				background-color: transparent;
+				border: 1px solid var(--gold-crayola);
+				pointer-events: none;
+				color: #fff;
+				background-color: var(--gold-crayola);
+			}
+		</style>
+	</head>
+	<!--- #TOP BAR-->
+
+	<div class="topbar">
+		<div class="container">
+			<address class="topbar-item">
+				<div class="icon">
+					<ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">
+					Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+				</span>
+			</address>
+
+			<div class="separator"></div>
+
+			<div class="topbar-item item-2">
+				<div class="icon">
+					<ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">Daily : 8.00 am to 10.00 pm</span>
+			</div>
+
+			<a href="tel:+11234567890" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">+1 123 456 7890</span>
+			</a>
+
+			<div class="separator"></div>
+
+			<a href="mailto:booking@restaurant.com" class="topbar-item link">
+				<div class="icon">
+					<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+				</div>
+
+				<span class="span">cozycoffles@gmail.com</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- - #HEADER-->
+
+	<header class="header" data-header>
+		<div class="container">
+			<a href="#" class="logo">
+				<img
+					src="./assets/images/Official Logo.png"
+					width="90"
+					height="50"
+					alt="Grilli - Home"
+				/>
+			</a>
+
+			<nav class="navbar" data-navbar>
+				<button class="close-btn" aria-label="close menu" data-nav-toggler>
+					<ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+				</button>
+
+				<a href="#" class="logo">
+					<img
+						src="./assets/images/Official Logo.png"
+						width="70"
+						height="50"
+						alt="Grilli - Home"
+					/>
+				</a>
+
+				<ul class="navbar-list" style="margin-left: 60px">
+					<li class="navbar-item">
+						<a href="./index.html" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Home</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#menu" class="navbar-link hover-underline active">
+							<div class="separator"></div>
+
+							<span class="span">Menus</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#about" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">About Us</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#event" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Blogs</span>
+						</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="#reservation" class="navbar-link hover-underline">
+							<div class="separator"></div>
+
+							<span class="span">Contact</span>
+						</a>
+					</li>
+				</ul>
+
+				<div class="text-center">
+					<p class="headline-1 navbar-title">Visit Us</p>
+
+					<address class="body-4">
+						Lot 18-B Block 62 Floraville St. Zone 1 <br />
+						Rizal, Taguig 1208
+					</address>
+
+					<p class="body-4 navbar-text">Open: 9.30 am - 2.30pm</p>
+
+					<a href="mailto:booking@grilli.com" class="body-4 sidebar-link"
+						>booking@grilli.com</a
+					>
+
+					<div class="separator"></div>
+
+					<p class="contact-label">Booking Request</p>
+
+					<a href="tel:+88123123456" class="body-1 contact-number hover-underline">
+						+88-123-123456
+					</a>
+				</div>
+			</nav>
+
+			<a href="#" class="btn btn-secondary">
+				<span class="text text-1">Get Started</span>
+
+				<span class="text text-2" aria-hidden="true">Get Started</span>
+			</a>
+
+			<button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+				<span class="line line-1"></span>
+				<span class="line line-2"></span>
+				<span class="line line-3"></span>
+			</button>
+
+			<div class="overlay" data-nav-toggler data-overlay></div>
+		</div>
+	</header>
+	<body>
+		<section aria-label="menu" id="menu">
+			<h1 data-aos="zoom-in" style="font-family: var(--fontFamily-forum)">All Menu</h1>
+			<p class="section-subtitle"></p>
+
+			<div class="container">
+				<!-- Breadcrumb Navigation -->
+				<nav aria-label="Breadcrumb">
+					<ul class="breadcrumb">
+						<li><a href="index.html">Home</a></li>
+						<li>Menu</li>
+						<li>Page 3</li>
+					</ul>
+				</nav>
+
+				<!-- TODO: (Tatanggalin nalang muna cause we don't have much time) -->
+				<!-- <div class="search-container">
+					Search Bar and Button
+					<input
+						type="text"
+						id="searchInput"
+						placeholder="Eg. Strawberry Cream"
+						class="search-input"
+					/>
+					<button id="search-btn" id="searchInput" class="btn btn-secondary">
+						Search
+					</button>
+
+					Basket Icon Link
+					<a href="#" class="basket-link">
+						<i class="fa-solid fa-basket-shopping"></i>
+					</a>
+				</div>
+				<ul id="searchResults" class="search-results"></ul> -->
+
+				<div class="carousel-container">
+					<div class="carousel">
+						<img src="./assets/Drinks/Drinks/Snapseed/ChocoMango.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/Coffee Frappe.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/1000018599-01.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/Matcha Freeze.jpeg" alt="" />
+						<img src="./assets/Drinks/Drinks/Snapseed/ChocoBanana Swirl.jpeg" alt="" />
+					</div>
+					<button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+					<button class="next" onclick="moveSlide(1)">&#10095;</button>
+				</div>
+				<!-- All Day Breakfast Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						Chocolate Coffee
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list chocolate accordion-content">
+						<!-- Menu items for Overnight Oats go here -->
+					</ul>
+					<hr />
+				</div>
+
+				<!-- Appetizers Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						Coffee
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list coffee accordion-content">
+						<!-- Menu items for Salad go here -->
+					</ul>
+					<hr />
+				</div>
+
+				<!-- Croffles Accordion -->
+				<div class="accordion">
+					<h2 data-aos="zoom-in" class="accordion-header">
+						Frappe
+						<span class="chevron"><i class="fa-solid fa-circle-chevron-up"></i></span>
+					</h2>
+					<ul class="grid-list frappe accordion-content">
+						<!-- Menu items for Sandwiches go here -->
+					</ul>
+					<hr />
+				</div>
+			</div>
+		</section>
+		<div
+			style="
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 20px;
+			"
+		>
+			<a href="menu.html" class="pagination-btn">1</a>
+			<a href="menu(2).html" class="pagination-btn">2</a>
+			<a href="menu(3).html" class="pagination-btn active">3</a>
+			<a href="menu(4).html" class="pagination-btn">4</a>
+		</div>
+
+		<footer
+			class="footer section has-bg-image text-center"
+			style="background-image: url('./assets/images/pexels-guto-macedo-72150916-8444410.jpg')"
+		>
+			<div class="container">
+				<div class="footer-top grid-list">
+					<div class="footer-brand has-before has-after">
+						<a href="#" class="logo">
+							<img
+								src="./assets/images/Official Logo.png"
+								width="110"
+								height="50"
+								loading="lazy"
+								alt="grilli home"
+							/>
+						</a>
+
+						<address class="body-4">
+							Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+						</address>
+
+						<a href="mailto:cozycoffles@gmail.com" class="body-4 contact-link"
+							>cozycoffles@gmail.com</a
+						>
+
+						<a href="tel:+88123123456" class="body-4 contact-link"
+							>Booking Request : +88-123-123456</a
+						>
+
+						<p class="body-4">Open : 010:00 am - 03:00 am</p>
+
+						<div class="wrapper">
+							<div class="separator"></div>
+							<div class="separator"></div>
+							<div class="separator"></div>
+						</div>
+
+						<p class="title-1">Get News & Offers</p>
+
+						<p class="label-1">Subscribe us & Get <span class="span">25% Off.</span></p>
+
+						<form action="" class="input-wrapper">
+							<div class="icon-wrapper">
+								<ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+
+								<input
+									type="email"
+									name="email_address"
+									placeholder="Your email"
+									autocomplete="off"
+									class="input-field"
+								/>
+							</div>
+
+							<button type="submit" class="btn btn-secondary">
+								<span class="text text-1">Subscribe</span>
+
+								<span class="text text-2" aria-hidden="true">Subscribe</span>
+							</button>
+						</form>
+					</div>
+
+					<ul class="footer-list">
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Home</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Menus</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">About Us</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Our Chefs</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Contact</a>
+						</li>
+					</ul>
+
+					<ul class="footer-list">
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Facebook</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Instagram</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Twitter</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Youtube</a>
+						</li>
+
+						<li>
+							<a href="#" class="label-2 footer-link hover-underline">Google Map</a>
+						</li>
+					</ul>
+				</div>
+
+				<div class="footer-bottom">
+					<p class="copyright">
+						&copy; 2022 CozyCoffles All Rights Reserved | Crafted by
+						<a href="#" target="_blank" class="link">Group of Gonzales</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+	<!-- AOS JS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+	<script>
+		const chocolatesMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Chocolate/Hot Chocolate 1.png.png",
+				alt: "Hot Chocolate",
+				label: "Hot Chocolate",
+				price: "₱145.00",
+				rating: 5,
+				description:
+					"A rich, velvety hot chocolate made with premium cocoa, offering a smooth and creamy texture in every sip. Perfectly balanced sweetness and depth of flavor, ideal for those looking to indulge in a warm, comforting beverage on a cold day.",
+				link: "../main-prices.html", // Destination link
+			},
+			{
+				src: "../assets/Drinks/Drinks/Chocolate/Hot White Chocolate 1.png.png",
+				alt: "Hot White Chocolate",
+				label: "Hot White Chocolate",
+				price: "₱100.00",
+				rating: 5,
+				description:
+					"A smooth and creamy white hot chocolate, made with high-quality white chocolate and milk, delivering a rich and decadent sweetness. The perfect choice for those who prefer a sweeter and more indulgent chocolate experience.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const coffeeMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Café Affogato.png.png",
+				alt: "Café Affogato",
+				label: "Café Affogato",
+				price: "₱165.00",
+				rating: 5,
+				description:
+					"An indulgent blend of espresso and vanilla ice cream, this affogato is the perfect combination of rich coffee flavor and creamy sweetness. The hot espresso poured over the cold ice cream creates a satisfying contrast of temperatures, ideal for those looking for a sweet pick-me-up.",
+				link: "../main-prices.html", // Destination link
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Cold Brew Vanilla Latte.png.png",
+				alt: "Cold Brew Vanilla Latte",
+				label: "Cold Brew Vanilla Latte",
+				price: "₱120.00",
+				rating: 5,
+				description:
+					"A smooth and refreshing cold brew coffee, infused with a hint of vanilla syrup and topped with creamy milk. Perfect for those who enjoy a cold, mellow coffee with a touch of sweetness. This drink is ideal for a warm afternoon or when you're craving a chill coffee fix.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Cold Brew.png.png",
+				alt: "Cold Brew",
+				label: "Cold Brew",
+				price: "₱100.00",
+				rating: 5,
+				description:
+					"A bold and smooth cold brew coffee with a rich flavor profile. Perfect for those who enjoy their coffee strong but without the acidity of traditional hot brews. Served chilled over ice, it's a great choice for a refreshing boost.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Hot Cafe Latte.png.png",
+				alt: "Hot Cafe Latte",
+				label: "Hot Cafe Latte",
+				price: "₱110.00",
+				rating: 5,
+				description:
+					"A classic hot café latte made with rich espresso and steamed milk, topped with a thin layer of frothy milk foam. This drink offers a creamy, balanced flavor, perfect for coffee lovers who prefer a smoother, milder cup.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Americano.png.png",
+				alt: "Iced Americano",
+				label: "Iced Americano",
+				price: "₱105.00",
+				rating: 5,
+				description:
+					"A refreshing iced coffee made by diluting espresso with cold water and ice. This drink has a bold, full-bodied flavor, perfect for those who enjoy their coffee without milk or sweetness.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Cafe Mocha.png.png",
+				alt: "Iced Cafe Mocha",
+				label: "Iced Cafe Mocha",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A sweet and indulgent iced mocha, combining rich espresso with chocolate syrup and cold milk, topped with whipped cream. It's a perfect treat for chocolate lovers who also enjoy a good coffee kick.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Cappuccino.png.png",
+				alt: "Iced Cappuccino",
+				label: "Iced Cappuccino",
+				price: "₱120.00",
+				rating: 5,
+				description:
+					"A chilled version of the classic cappuccino, made with espresso, cold milk, and a layer of frothy milk foam. This refreshing drink is ideal for those who like their coffee strong and creamy, with a smooth texture.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Caramel Macchiato.png.png",
+				alt: "Iced Caramel Macchiato",
+				label: "Iced Caramel Macchiato",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A deliciously sweet iced coffee made with espresso, milk, and caramel syrup, served over ice. This drink offers a smooth, creamy taste with a caramel kick, perfect for a refreshing afternoon break.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Hazelnut.png.png",
+				alt: "Iced Hazelnut",
+				label: "Iced Hazelnut",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A smooth iced coffee flavored with rich hazelnut syrup and chilled with ice, creating a nutty, creamy, and refreshing drink. It's a great choice for those who enjoy a sweet, nutty twist on their regular iced coffee.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Coffee/Iced Salted Caramel Latte.png.png",
+				alt: "Iced Salted Caramel Latte",
+				label: "Iced Salted Caramel Latte",
+				price: "₱135.00",
+				rating: 5,
+				description:
+					"A decadent iced latte with espresso, milk, and a salted caramel syrup, topped with whipped cream and a drizzle of caramel. The salty-sweet flavor profile makes it a delicious treat for coffee enthusiasts who like a little sweetness with their brew.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const frappeMenuItems = [
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Caramel Cream.png.png",
+				alt: "Caramel Cream",
+				label: "Caramel Cream",
+				price: "₱165.00",
+				rating: 5,
+				description:
+					"A creamy, indulgent blend of espresso, ice cream, and caramel syrup. Topped with whipped cream and a drizzle of caramel sauce, this frappe offers a perfect balance of rich coffee and sweet caramel flavors. Ideal for those with a sweet tooth.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Choco Breeze.png.png",
+				alt: "Choco Breeze",
+				label: "Choco Breeze",
+				price: "₱120.00",
+				rating: 4,
+				description:
+					"A refreshing blend of iced coffee and chocolate syrup, topped with milk and whipped cream. This chilled beverage offers a sweet, cooling experience with a rich chocolate flavor, perfect for hot afternoons.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/ChocoBanana Swirl.png.png",
+				alt: "ChocoBanana Swirl",
+				label: "ChocoBanana Swirl",
+				price: "₱110.00",
+				rating: 4,
+				description:
+					"A delightful combination of chocolate and banana, blended into a smooth, frosty beverage. This frappe is perfect for those who enjoy fruity and chocolatey treats, with a refreshing, chilled texture.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/ChocoMango Frappe.png.png",
+				alt: "ChocoMango Frappe",
+				label: "ChocoMango Frappe",
+				price: "₱110.00",
+				rating: 3,
+				description:
+					"A tropical-inspired frappe with a blend of mango and chocolate flavors. This smooth, frozen treat offers a unique balance of fruity sweetness and rich cocoa, making it an ideal choice for adventurous coffee lovers.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Coffee Frappe.png.png",
+				alt: "Coffee Frappe",
+				label: "Coffee Frappe",
+				price: "₱105.00",
+				rating: 4,
+				description:
+					"A classic iced coffee blended with ice for a smooth, refreshing taste. Perfect for those who love their coffee strong and bold, but cold and refreshing for a pick-me-up on a warm day.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Cookies and Cream.png.png",
+				alt: "Cookies and Cream",
+				label: "Cookies and Cream",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A sweet and creamy treat, combining espresso, chocolate syrup, milk, and crushed cookies. This decadent frappe is topped with whipped cream for an indulgent dessert-like experience.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Frosted Raspberry.png.png",
+				alt: "Frosted Raspberry",
+				label: "Frosted Raspberry",
+				price: "₱120.00",
+				rating: 5,
+				description:
+					"A refreshing, fruity beverage made with raspberries, ice, and a touch of espresso. This vibrant frappe has a tangy, sweet flavor with a creamy finish, ideal for those who want something fruity with a kick of coffee.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Java Chip Frappe.png.png",
+				alt: "Java Chip Frappe",
+				label: "Java Chip Frappe",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A perfect blend of chocolate chips, coffee, and cream, blended into a cool, smooth frappe. The chocolatey crunch adds a fun texture to the rich coffee flavor, making it a favorite for those who love a sweet, indulgent coffee treat.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Matcha Freeze Frappe.png.png",
+				alt: "Matcha Freeze Frappe",
+				label: "Matcha Freeze Frappe",
+				price: "₱130.00",
+				rating: 5,
+				description:
+					"A refreshing blend of matcha green tea and ice, this frappe offers a unique, earthy flavor combined with a creamy texture. Perfect for matcha lovers who want something different from traditional coffee frappes.",
+				link: "../main-prices.html",
+			},
+			{
+				src: "../assets/Drinks/Drinks/Frappe/Strawberries and Cream Frappé.png.png",
+				alt: "Strawberries and Cream Frappé",
+				label: "Strawberries and Cream Frappé",
+				price: "₱135.00",
+				rating: 5,
+				description:
+					"A sweet and fruity frappe made with strawberries, cream, and a hint of vanilla. This refreshing drink is perfect for those who crave a creamy, indulgent dessert-like beverage with a fruity twist.",
+				link: "../main-prices.html",
+			},
+		];
+
+		const chocolateList = document.querySelector(".grid-list.chocolate");
+		const coffeeList = document.querySelector(".grid-list.coffee");
+		const frappeList = document.querySelector(".grid-list.frappe");
+
+		// Function to generate star rating HTML
+		function generateStarRating(rating) {
+			return `
+            <span class="star-rating" style="color: hsl(38, 61%, 73%);">
+                ${"★".repeat(rating)}
+            </span>`;
+		}
+
+		// Function to store item data to localStorage
+		function storeItemData(itemLabel, category) {
+			let selectedItem;
+			switch (category) {
+				case "chocolate":
+					selectedItem = chocolatesMenuItems.find((item) => item.label === itemLabel);
+					break;
+				case "coffee":
+					selectedItem = coffeeMenuItems.find((item) => item.label === itemLabel);
+					break;
+				case "frappe":
+					selectedItem = frappeMenuItems.find((item) => item.label === itemLabel);
+					break;
+				default:
+					console.error("Invalid category");
+					return;
+			}
+			localStorage.setItem("selectedItem", JSON.stringify(selectedItem));
+		}
+
+		// Function to dynamically populate menu items
+		function populateMenuItems(menuItems, container, category) {
+			menuItems.forEach((item, index) => {
+				container.innerHTML += `
+                <li class="menu-item" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <a href="${item.link}" class="menu-card-link" onclick="storeItemData('${
+					item.label
+				}', '${category}')">
+                        <div class="menu-cards">
+                            <img src="${item.src}" alt="${item.alt}" />
+                            <div class="overlays">
+                                <p>${item.label}</p>
+                                <p>${item.price}</p>
+                                ${generateStarRating(item.rating)}
+                            </div>
+                        </div>
+                    </a>
+                </li>`;
+			});
+		}
+
+		// Populate all menu categories
+		populateMenuItems(chocolatesMenuItems, chocolateList, "chocolate");
+		populateMenuItems(coffeeMenuItems, coffeeList, "coffee");
+		populateMenuItems(frappeMenuItems, frappeList, "frappe");
+	</script>
+
+	<!-- Script for Accordion -->
+	<script>
+		// Get all accordion headers
+		const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+		// Add click event listeners to toggle the accordion content
+		accordionHeaders.forEach((header) => {
+			header.addEventListener("click", function () {
+				const content = this.nextElementSibling; // The corresponding .accordion-content
+				const chevron = this.querySelector(".chevron"); // The chevron element
+
+				// Toggle the "hidden" class to show/hide the content
+				content.classList.toggle("hidden");
+
+				// Toggle the "active" class to rotate the chevron
+				this.classList.toggle("active");
+			});
+		});
+	</script>
+
+	<!-- Disable Search Function -->
+	<script>
+		// // Store item details in localStorage when an item is clicked
+		// function storeItemData(itemLabel) {
+		// 	const item =
+		// 		breakfastMenuItems.find((i) => i.label === itemLabel) ||
+		// 		appetizerMenuItems.find((i) => i.label === itemLabel) ||
+		// 		crofflesMenuItems.find((i) => i.label === itemLabel);
+		// 	if (item) {
+		// 		localStorage.setItem("selectedItem", JSON.stringify(item));
+		// 	}
+		// }
+
+		// // Function to render a menu item
+		// function renderSearchResult(item, index) {
+		// 	const listItem = document.createElement("li");
+		// 	listItem.classList.add("menu-item");
+		// 	listItem.setAttribute("data-aos", "fade-up");
+		// 	listItem.setAttribute("data-aos-delay", `${index * 100}`);
+
+		// 	listItem.innerHTML = `
+		// 	<a href="${item.link}" class="menu-card-link" onclick="storeItemData('${item.label}')">
+		// 	<div class="menu-cards">
+		// 		<img src="${item.src}" alt="${item.alt}" />
+		// 		<div class="overlays">
+		// 		<p>${item.label}</p>
+		// 		<p>${item.price}</p>
+		// 		${generateStarRating(item.rating)}
+		// 		</div>
+		// 	</div>
+		// 	</a>
+		// `;
+		// 	return listItem;
+		// }
+
+		// // Function to filter items and update search results
+		// function filterMenuItems(query) {
+		// 	const allItems = [...breakfastMenuItems, ...appetizerMenuItems, ...crofflesMenuItems];
+		// 	const filteredItems = allItems.filter((item) =>
+		// 		item.label.toLowerCase().includes(query.toLowerCase())
+		// 	);
+
+		// 	const searchResultsContainer = document.getElementById("searchResults");
+		// 	searchResultsContainer.innerHTML = ""; // Clear previous results
+
+		// 	// Render the filtered items
+		// 	filteredItems.forEach((item, index) => {
+		// 		const resultItem = renderSearchResult(item, index);
+		// 		searchResultsContainer.appendChild(resultItem);
+		// 	});
+		// }
+
+		// // Event listener for the search input
+		// document.getElementById("searchInput").addEventListener("input", (event) => {
+		// 	const query = event.target.value;
+		// 	filterMenuItems(query);
+		// });
+	</script>
+
+	<script>
+		let currentSlide = 0;
+		const slides = document.querySelectorAll(".carousel img");
+		const totalSlides = slides.length;
+
+		function moveSlide(direction) {
+			currentSlide += direction;
+			if (currentSlide >= totalSlides) {
+				currentSlide = 0; // Loop back to the first image
+			} else if (currentSlide < 0) {
+				currentSlide = totalSlides - 1; // Loop back to the last image
+			}
+
+			updateCarousel();
+		}
+
+		// Function to update the carousel's position
+		function updateCarousel() {
+			const carousel = document.querySelector(".carousel");
+			carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+		}
+
+		// Optional: Auto-play the carousel every 3 seconds
+		setInterval(() => {
+			moveSlide(1);
+		}, 5000);
+	</script>
+
+	<!-- Script for Pagination -->
+	<script>
+		// Extract the page number from the URL
+		const queryParams = new URLSearchParams(window.location.search);
+		const currentPage = queryParams.get("page") || 1;
+
+		// Add 'active' class to the current page
+		const paginationLinks = document.querySelectorAll(".pagination-btn");
+		paginationLinks.forEach((link) => {
+			if (link.getAttribute("href").includes(`page=${currentPage}`)) {
+				link.classList.add("active");
+			}
+		});
+	</script>
+
+	<script src="./assets/js/script.js"></script>
+</html>

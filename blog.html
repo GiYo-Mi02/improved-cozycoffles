@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+    - primary meta tags
+  -->
+  <title>CozyCoffles - Croffles and Waffles</title>
+  <meta name="title" content="CozyCoffles - Croffles and Waffles">
+  <meta name="description" content="This is a Restaurant html template made by Gonzales">
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap" rel="stylesheet">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - preload images
+  -->
+  <link rel="preload" as="image" href="./assets/images/hero-slider-4.jpeg">
+  <link rel="preload" as="image" href="./assets/images/hero-slider-2.jpg">
+  <link rel="preload" as="image" href="./assets/images/hero-slider-3.jpg">
+
+</head>
+
+<body id="top">
+
+  <!-- 
+    - #PRELOADER
+  -->
+
+  <div class="preload" data-preaload>
+    <div class="circle"></div>
+    <p class="text">Cozy Coffles</p>
+  </div>
+
+
+
+
+
+  <!-- 
+    - #TOP BAR
+  -->
+
+  <div class="topbar">
+    <div class="container">
+
+      <address class="topbar-item">
+        <div class="icon">
+          <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+        </div>
+
+        <span class="span">
+          Lot 18-B Block 62 Floraville St. Zone 1 Barangay Rizal, Taguig 1208
+        </span>
+      </address>
+
+      <div class="separator"></div>
+
+      <div class="topbar-item item-2">
+        <div class="icon">
+          <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+        </div>
+
+        <span class="span">Daily : 8.00 am to 10.00 pm</span>
+      </div>
+
+      <a href="tel:+11234567890" class="topbar-item link">
+        <div class="icon">
+          <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+        </div>
+
+        <span class="span">+1 123 456 7890</span>
+      </a>
+
+      <div class="separator"></div>
+
+      <a href="mailto:booking@restaurant.com" class="topbar-item link">
+        <div class="icon">
+          <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        </div>
+
+        <span class="span">cozycoffles@gmail.com</span>
+      </a>
+
+    </div>
+  </div>
+
+
+
+
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="./assets/images/Official Logo.png" width="90" height="50" alt="Grilli - Home">
+      </a>
+
+      <nav class="navbar" data-navbar>
+
+        <button class="close-btn" aria-label="close menu" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+
+        <a href="index.html" class="logo">
+          <img src="./assets/images/Official Logo.png" width="70" height="50" alt="Grilli - Home">
+        </a>
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="index.html" class="navbar-link hover-underline active">
+              <div class="separator"></div>
+
+              <span class="span">Home</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="menu.html" class="navbar-link hover-underline">
+              <div class="separator"></div>
+
+              <span class="span">Menus</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="aboutus.html" class="navbar-link hover-underline">
+              <div class="separator"></div>
+
+              <span class="span">About Us</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="Blog.html" class="navbar-link hover-underline">
+              <div class="separator"></div>
+
+              <span class="span">Blog</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="text-center">
+          <p class="headline-1 navbar-title">Visit Us</p>
+
+          <address class="body-4">
+            Lot 18-B Block 62 Floraville St. Zone 1 <br>
+             Rizal, Taguig 1208 
+          </address>
+
+          <p class="body-4 navbar-text">Open: 9.30 am - 2.30pm</p>
+
+          <a href="mailto:cozycoffles@gmail.com" class="body-4 sidebar-link">cozycoffles@gmail.com</a>
+
+          <div class="separator"></div>
+
+          <p class="contact-label">Booking Request</p>
+
+          <a href="tel:+88123123456" class="body-1 contact-number hover-underline">
+            +88-123-123456
+          </a>
+        </div>
+
+      </nav>
+
+      <a href="menu.html" class="btn btn-secondary">
+        <span class="text text-1">Order Now!</span>
+
+        <span class="text text-2" aria-hidden="true">Order Now!</span>
+      </a>
+
+      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+        <span class="line line-3"></span>
+      </button>
+
+      <div class="overlay" data-nav-toggler data-overlay></div>
+
+    </div>
+  </header>
+
+      <!-- 
+        - #EVENT
+      -->
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+
+      <section class="section event " aria-label="event">
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Recent Updates</p>
+
+          <h2 class="section-title headline-1 text-center">Beautiful Shop Updates</h2>
+
+          <ul class="grid-list">
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Croffles/Strawberry Cream 2.jpg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-15">15/09/2023</time>
+                  <span><i class="far fa-heart"></i> 8347</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Savor the flavor, one bite at a time</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Sandwiches/Overload Chicken Sandwich 2.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-08">08/09/2023</time>
+                  <span><i class="far fa-heart"></i> 5436</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Where every meal tells a story</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder " style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Overnight Oats/Blueberry Overnight Oats 3.jpg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-03">03/09/2023</time>
+                  <span><i class="far fa-heart"></i> 4658</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Fresh, flavorful, and made with love</a>
+              </div>
+            </li>
+           
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Drinks/Drinks/Snapseed/Caramel Cream.jpeg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-15">9/10/2023</time>
+                  <span><i class="far fa-heart"></i> 2452</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Sip, smile, repeat</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Drinks/Drinks/Coffee/Iced Cafe Mocha.png.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-08">15/10/2023</time>
+                  <span><i class="far fa-heart"></i> 3162</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Pouring moments of joy</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder " style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Salad/Wardolf Salad 2.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-03">22/10/2023</time>
+                  <span><i class="far fa-heart"></i> 1220</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">From our kitchen to your table</a>
+              </div>
+            </li>
+
+          </ul>
+            
+
+        
+
+
+        </div>
+     
+<br><br><br>
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Most Engaging Updates</p>
+
+          <h2 class="section-title headline-1 text-center">Beautiful Coffee Updates </h2>
+
+          <ul class="grid-list">
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Drinks/Drinks/Snapseed/Cookies & Cream.jpeg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-15">2/07/2023</time>
+                  <span><i class="far fa-heart"></i> 6123</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">A drink for every mood</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Sandwiches/Overload Chicken Sandwich 2.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-08">08/09/2023</time>
+                  <span><i class="far fa-heart"></i> 2634</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Indulge in the art of deliciousness</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder " style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Overnight Oats/Banana Overnight Oats_.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-03">30/09/2023</time>
+                  <span><i class="far fa-heart"></i> 2345</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Life’s too short for bland food</a>
+              </div>
+            </li>
+           
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Drinks/Drinks/Snapseed/ChocoBanana Swirl.jpeg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-15">20/01/2023</time>
+                  <span><i class="far fa-heart"></i> 1213</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Life’s better with a perfect blend</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/Drinks/Drinks/Snapseed/Frosted Raspberry.jpeg" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-08">29/08/2023</time>
+                  <span><i class="far fa-heart"></i> 290</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Happiness brewed daily</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder " style="--width: 350; --height: 450;">
+                  <img src="./assets/Food/Food/Salad/Wardolf Salad 2.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-03">03/31/2023</time>
+                  <span><i class="far fa-heart"></i> 189</span>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Food that feels like a warm hug</a>
+              </div>
+            </li>
+
+          </ul>
+            
+
+        
+
+
+        </div>
+
+        <br><br><br>
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Customer favorites</p>
+
+        <h2 class="section-title headline-1 text-center">Music is Life Updates </h2>
+
+          <ul class="grid-list">
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/images/Busking-1.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-15">02/26/2024</time>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Live music, cozy vibes, and your favorite croffles. Don’t miss out!</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/images/Busking-2.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-08">05/17/2024</time>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Unwind with live tunes, warm vibes, and irresistible croffles!</a>
+              </div>
+            </li>
+
+            <li>
+              <div class="event-card design-img design-item">
+
+                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  <img src="./assets/images/Busking-3.png" width="350" height="450" loading="lazy"
+                    alt="Flavour so good you’ll try to eat with your eyes.">
+
+                  <time class="publish-date label-2" datetime="2022-09-03">02/14/2024</time>
+                </div>
+              </div>
+              <div class="design-title">
+                <a href="#">Good music, great company, and the best croffles in town!</a>
+              </div>
+            </li>
+           
+
+        
+
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer section has-bg-image text-center"
+    style="background-image: url('./assets/images/pexels-guto-macedo-72150916-8444410.jpg')">
+    <div class="container">
+
+      <div class="footer-top grid-list">
+
+        <div class="footer-brand has-before has-after">
+
+          <a href="#" class="logo">
+            <img src="./assets/images/Official Logo.png" width="110" height="50" loading="lazy" alt="grilli home">
+          </a>
+
+          <address class="body-4">
+            Lot 18-B Block 62 Floraville St. Zone 1 <br>Barangay Rizal, Taguig 1208
+          </address>
+
+        
+          <a href="mailto:cozycoffles@gmail.com" class="body-4 contact-link">cozycoffles@gmail.com</a>
+
+          <a href="tel:+88123123456" class="body-4 contact-link">Booking Request : +88-123-123456</a>
+
+          <p class="body-4">
+            Open : 010:00 am - 03:00 am
+          </p>
+
+          <div class="wrapper">
+            <div class="separator"></div>
+            <div class="separator"></div>
+            <div class="separator"></div>
+          </div>
+
+          <p class="title-1">Get News & Offers</p>
+
+          <p class="label-1">
+            Subscribe us & Get <span class="span">25% Off.</span>
+          </p>
+
+          <form action="" class="input-wrapper">
+            <div class="icon-wrapper">
+              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+
+              <input type="email" name="email_address" placeholder="Your email" autocomplete="off" class="input-field">
+            </div>
+
+            <button type="submit" class="btn btn-secondary">
+              <span class="text text-1">Subscribe</span>
+
+              <span class="text text-2" aria-hidden="true">Subscribe</span>
+            </button>
+          </form>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Home</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Menus</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">About Us</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Our Chefs</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Contact</a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Facebook</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Instagram</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Twitter</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Youtube</a>
+          </li>
+
+          <li>
+            <a href="#" class="label-2 footer-link hover-underline">Google Map</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p class="copyright">
+          &copy; 2022 CozyCoffles All Rights Reserved | Crafted by <a href="#"
+            target="_blank" class="link">Group of Gonzales</a>
+        </p>
+
+      </div>
+
+    </div>
+  </footer>
+
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn active" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+
+
+
+
+   
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
